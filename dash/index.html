@@ -47,6 +47,9 @@ background:linear-gradient(#ff9a3c,#b8a4ff 62%,#ffb3d9);font-family:ui-rounded,"
 </script>
 </head>
 <body>
+<div id="kateLaunch" style="position:fixed;inset:0;z-index:99;background:#ffe7c2 url(launch.webp) center/cover no-repeat;transition:opacity .45s;pointer-events:none"></div>
+<script>(function(){var d=document.getElementById("kateLaunch"),t0=Date.now();function go(){setTimeout(function(){d.style.opacity="0";setTimeout(function(){d.remove();},500);},Math.max(0,900-(Date.now()-t0)));}if(document.readyState==="complete")go();else addEventListener("load",go);})();</script>
+
 <canvas id="c" aria-label="Kate's Luna Dash game"></canvas>
 <div id="safe"></div>
 <div id="boot" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 6l12.6 27.4 29.9 3.4-22.3 20.2 6.2 29.5L50 71.4 23.6 86.5l6.2-29.5L7.5 36.8l29.9-3.4z" fill="#ff9a3c" stroke="#c96a08" stroke-width="5" stroke-linejoin="round"/><circle cx="38" cy="44" r="4.5" fill="#3b2a6b"/><circle cx="62" cy="44" r="4.5" fill="#3b2a6b"/><path d="M40 56q10 9 20 0" fill="none" stroke="#3b2a6b" stroke-width="4" stroke-linecap="round"/></svg><div class="n">Kate's Luna Dash</div><div class="d"><i></i><i></i><i></i></div></div>
