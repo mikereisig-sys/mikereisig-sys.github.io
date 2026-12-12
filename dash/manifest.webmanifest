@@ -4,7 +4,11 @@
  "id": "./",
  "start_url": "./",
  "scope": "./",
- "display": "fullscreen",
+ "display": "standalone",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
  "orientation": "portrait",
  "theme_color": "#ff9a2e",
  "background_color": "#ffe7c2",
