@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#31b7f0">
-<meta name="description" content="Flick your wrist and plop a turkey into a hot tub. Master 25 autumn and winter levels, earn two crowns and challenge a friend.">
+<meta name="description" content="Flick, dive and plop a turkey into a hot tub. Play Island Hop, try Zach’s bonus level or pass the phone for a three-round Splash Cup.">
 <link rel="canonical" href="https://mikereisig-sys.github.io/turkey-plop/">
 <link rel="apple-touch-icon" href="turkey.png">
 <meta name="apple-mobile-web-app-title" content="Turkey Plop!">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Turkey Plop!">
-<meta property="og:description" content="Flick a turkey into a hot tub across 25 levels. Try Snow Day, collect 75 stars and challenge a friend!">
+<meta property="og:description" content="Fly through Island Hop, try Zach’s bonus level or pass the phone for a three-round Splash Cup.">
 <meta property="og:url" content="https://mikereisig-sys.github.io/turkey-plop/">
 <meta property="og:image" content="https://mikereisig-sys.github.io/turkey-plop/preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="675">
-<meta property="og:image:alt" content="A turkey in a knit hat perched on a wrist, three golden stars and a steaming tub on a snowy lake.">
+<meta property="og:image:alt" content="A turkey in swim goggles, a red life ring and a bubbling tub in a tropical lagoon.">
 <meta name="twitter:card" content="summary_large_image">
 <title>Turkey Plop!</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='1' y='82' font-size='86'%3E%F0%9F%A6%83%3C/text%3E%3C/svg%3E">
@@ -400,6 +400,195 @@ kbd{font:inherit;color:var(--ink);background:#ffefc5;border:2px solid #c68952;bo
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
+
+/* Island Hop and the boardwalk */
+.island #timber g:first-child{stroke:#144336}
+.island #timber g:first-child path:first-child{fill:#056574}
+.island #timber g:first-child path:nth-child(2){fill:url(#facePalm)}
+.island #timber g:nth-child(2) path:nth-child(-n+3){stroke:#c3ffee}
+.island #level-name,.island .outlined{--ink:#123644;color:#fffcee}
+.island #level-name{font-size:calc(2.16 * var(--u))}
+.island #progress svg:not(.earned){fill:#0c606a;stroke:#163746;filter:drop-shadow(0 .065em 0 #76fae6)}
+.zach #timber g:first-child path:first-child{fill:#952516}
+.zach #timber g:first-child path:nth-child(2){fill:#e74621}
+.zach #timber g:first-child{stroke:#6a291d}
+.zach #timber g:nth-child(2) path:nth-child(-n+3){stroke:#ffb43c}
+.zach #level-name{--ink:#691916;color:#fff099;letter-spacing:.1em}
+.zach #progress svg:not(.earned){fill:#a22b1a;stroke:#55170e;filter:drop-shadow(0 .065em 0 #ffb07c)}
+.island #switch,.in-cup #switch{
+  --edge:#144534;--shine:#fff797;--depth:#039572;
+  background:linear-gradient(#c9ff57,#35d881 49%,#0cbd9a)
+}
+.zach #switch,.in-cup.berry-turn #switch{--edge:#671823;--shine:#fff391;--depth:#bc2028;background:linear-gradient(#ffb640,#ff5737 40%,#e52d29)}
+.in-cup #reset{display:none}
+.in-cup #switch{--edge:#612407;--shine:#fff2a0;--depth:#cc5419;background:linear-gradient(#ffdc59,#ff9f21 40%,#ff7a16 84%)}
+.duel #switch{--edge:#402069;--shine:#fad6ff;--depth:#7115b4;background:linear-gradient(#e870ff,#c23ef1 43%,#9327d4)}
+#cup-entry{
+  position:absolute;top:calc(var(--safeT) + 3.55 * var(--u) + var(--round));right:calc(var(--safeR) + var(--margin));
+  display:flex;align-items:center;gap:.32em;justify-content:center;padding:.33em .68em .43em;
+  background:linear-gradient(#ff8c9d,#fb3959 46%,#c52152);color:#fffbea;border:.14em solid #611a31;
+  box-shadow:inset 0 .11em #ffd999,inset 0 -.13em #ab1c4d,0 .11em #611a31,0 .23em #4f1f3245;
+  font-size:clamp(14px,1.6 * var(--u),31px);border-radius:1.3em;min-height:42px;
+  paint-order:stroke fill;-webkit-text-stroke:.14em #6c1430;text-shadow:0 .1em #6c1430;rotate:2deg
+}
+#cup-entry svg{color:#ffcf22;filter:drop-shadow(.03em .08em 0 #7d2818);width:1.18em;height:1.18em}
+#switch.discover::after{
+  content:"NEW";position:absolute;right:-.62em;bottom:-.85em;rotate:-8deg;
+  border:.13em solid #712327;border-radius:.6em;background:linear-gradient(#ff6a5f,#e62239);
+  box-shadow:inset 0 .085em #ffa585,0 .1em .06em #46121c50;
+  color:#fffaad;text-shadow:0 .09em #942130;-webkit-text-stroke:.08em #9d202e;
+  font-size:max(.72em,10px);letter-spacing:.05em;padding:.15em .34em .21em;pointer-events:none
+}
+.in-cup #cup-entry,.duel #cup-entry{display:none}
+#dive{
+  position:absolute;bottom:calc(4.2% + var(--safeB));left:50%;translate:-50% 0;
+  color:#fffce3;border:.13em solid #562136;border-radius:2em;background:linear-gradient(#ffbd62,#f55b43,#d52238);
+  box-shadow:inset 0 .11em #fffd9b,inset 0 -.15em #9b1d35,0 .11em #562136,0 .24em #2c081a40;
+  font-size:clamp(18px,2.1 * var(--u),39px);paint-order:stroke fill;-webkit-text-stroke:.14em #66203b;
+  text-shadow:0 .1em #66203b;white-space:nowrap;min-height:44px;padding:.43em 1.1em .57em;touch-action:none
+}
+#dive[data-ready=true]{
+  background:linear-gradient(#ebff68,#8ae632 42%,#23b747);border-color:#164234;
+  box-shadow:inset 0 .11em #ffffac,inset 0 -.16em #118748,0 .12em #164234,0 0 .7em #adff6c;
+  -webkit-text-stroke-color:#15512f;text-shadow:0 .09em #15512f;scale:1.1
+}
+#playfield[data-state=fly]~#cup-entry,#playfield[data-state=aim]~#cup-entry{opacity:.52;pointer-events:none}
+#playfield[data-state=fly]~#brand #switch,#playfield[data-state=aim]~#brand #switch{opacity:.7}
+.island #playfield[data-state=fly]{cursor:pointer}
+.island dialog:not(.map) .card,dialog.island-map .card{
+  background:radial-gradient(ellipse at 50% 0,#fffde5,#eaffdb 58%,#8febd0);
+  border-color:#164239;box-shadow:inset 0 0 0 .18em #ffffda,inset 0 -.35em 0 .18em #2fc89a,0 .32em 0 #15897e,0 .54em 0 #173b39,0 .95em 1em #14384e73;
+  color:#173c3b
+}
+.island dialog:not(.map) #eyebrow,.island dialog:not(.map) #content small,.island-map #eyebrow,.island-map .chapter{color:#176052}
+#assist[aria-pressed=true]{color:#24502b;background:#c6fb7b;border-color:#287936;box-shadow:inset 0 -.14em #79cd52,0 .09em #287936}
+.island .how{margin-block:.55em!important}
+.seasons button{white-space:nowrap}
+#island-tab[aria-pressed=true]{color:#f4ffdc;border-color:#14533e;background:linear-gradient(#a9ed50,#07bc89);
+  -webkit-text-stroke-color:#144231;text-shadow:0 .08em #144231;box-shadow:inset 0 .13em #dfff7d,0 .11em #14533e}
+dialog.island-map .tile:disabled{background:#a2dfc4;border-color:#4b9878;box-shadow:inset 0 .13em #86ceaa;color:#376b60}
+dialog.island-map .tile:disabled path:last-child{stroke:#9bd9b4}
+dialog.worlds .card{width:min(27em,89vw);padding:.88em 1.05em 1.15em}
+.worlds #heading{margin:.08em auto .3em}
+.postcards{display:grid;grid-template-columns:1fr 1fr;gap:.65em;padding:.24em}
+.postcard{isolation:isolate;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
+  aspect-ratio:1.54;border:.18em solid #5c2a15;border-radius:.84em;box-shadow:0 .13em #4d210f;background:#36b9d8;
+  padding:.3em;color:white;align-items:center;gap:.16em}
+.postcard .view,.postcard::after{position:absolute;inset:0;z-index:-1}
+.postcard .view{background-position:50% 100%;background-size:cover}
+.postcard::after{content:'';background:linear-gradient(#040b1900 40%,#062943a1);box-shadow:inset 0 0 0 .12em #fff6cd99;border-radius:.63em}
+.postcard .place,.bonus{font-size:1.36em;line-height:1;paint-order:stroke fill;-webkit-text-stroke:.17em #341d15;
+  text-shadow:0 .09em #341d15;text-wrap:balance}
+.postcard.zach .place{font-size:1.07em}
+.postcard .bonus{position:absolute;font-size:.69em;left:.45em;top:.37em;color:#fffc73;rotate:-7deg;letter-spacing:.07em}
+.postcard .tally{display:flex;gap:.22em;align-items:center;background:#12324ce6;padding:.13em .55em .2em;border-radius:1em;color:#fffce6;font-size:.9em}
+.postcard .tally svg{color:#ffd126}
+.postcard .tally svg use{fill:#ffd126;stroke:#a24a06}
+.worlds .primary svg,.cup-home .primary svg{color:#ffdc41}
+dialog[class^=cup-] .card,dialog.pass .card{
+  background:radial-gradient(ellipse at 50% 0,#fffde5,#fff4cf 65%,#ffce88)!important;color:#542522!important;
+  border-color:#552030!important;box-shadow:inset 0 0 0 .18em #fff5be,inset 0 -.35em 0 .18em #ffb948,0 .32em 0 #b43b23,0 .54em 0 #562130,0 .95em 1em #40142670!important;
+  padding:1.05em 1em 1.22em;width:min(23em,87vw)
+}
+dialog[class^=cup-] #heading,dialog.pass #heading,dialog.worlds #heading{color:#ffbd26;--ink:#562130}
+dialog[class^=cup-] #eyebrow,dialog[class^=cup-] #content small,dialog.pass #eyebrow{color:#874323!important}
+dialog[class^=cup-] #choices{gap:.47em;margin-top:.84em}
+dialog[class^=cup-] .primary{font-size:1.09em;padding:.46em .75em .54em}
+.cup-ribbon{display:flex;gap:.55em;align-items:center;justify-content:center;border-radius:1em;background:linear-gradient(#e84252,#aa164e);
+  padding:.32em .5em;color:#fff8cd;font-size:1.06em;box-shadow:0 .1em #5f1c35;margin:.2em 0 .65em}
+.cup-ribbon svg,.gold-cup svg{height:1.4em;width:1.4em;fill:#ffbd18;filter:drop-shadow(0 .08em 0 #89301b);color:#ffc926}
+.cup-lineup{display:grid;gap:.33em;margin-bottom:.8em}
+.cup-lineup div{display:flex;align-items:center;gap:.48em;color:#592c1d;font-size:1.05em;padding:.25em .6em;border-radius:.6em;line-height:1;background:#ffda86}
+.cup-lineup div.snow{background:#b2efff;color:#224270}
+.cup-lineup div.island{background:#a7f1ca;color:#154b39}
+.cup-lineup em{margin-left:auto;font-style:normal}
+.cup-lineup svg{width:1.38em;height:1.38em;fill:currentColor}
+.cup-home #content small{font-size:.93em}
+#content .record{margin-top:.72em;color:#286240}
+.scorecard{display:grid;gap:.36em;margin:.65em 0 .55em}
+.cup-row,.cup-slots{display:grid;align-items:center}
+.cup-row{grid-template-columns:3.9em 1fr 3em;gap:.4em;border-radius:.7em;
+  padding:.5em .45em;background:linear-gradient(#ffdc66,#ffb632);color:#602715}
+.cup-row.team-1{background:linear-gradient(#ffbcbe,#f57593);color:#60152a}
+.cup-slots{grid-template-columns:repeat(3,1fr);gap:.16em}
+.cup-slots span{background:#fff9d6;border-radius:.38em;font-size:.92em;padding:.22em 0}
+.cup-row strong{font-weight:400;font-size:1.15em}
+#content .gold-cup{font-size:3.7em}
+#content .gold-cup svg{stroke:#a65312;stroke-width:.02em}
+@media(max-aspect-ratio:6/5){
+  .island #level-name{font-size:2.92vw}
+  #cup-entry{top:calc(var(--safeT) + 5.2vw + var(--round));font-size:clamp(14px,2vw,24px)}
+}
+@media(max-aspect-ratio:4/5), (max-width:630px) and (orientation:portrait){
+  .island #level-name{font-size:4.52vw}
+  #cup-entry{right:3vw;top:calc(var(--safeT) + 8.7vw + var(--round) * 2);font-size:clamp(12px,3.39vw,23px);gap:.25em;
+    padding:.32em .48em .45em;min-height:36px}
+  #cup-entry::after{position:absolute;content:'';inset:-4px 0}
+  .in-cup #actions #levels{grid-row:1;grid-column:2}
+  .postcard{aspect-ratio:1.02}
+  .postcard .place{font-size:1.24em}
+  .postcard.zach .place{font-size:1.16em}
+  .seasons{gap:.25em}.seasons button{font-size:.92em;padding-inline:.2em}
+  .seasons button svg{display:none}
+  dialog[class^=cup-] .card,dialog.pass .card{padding-inline:.82em}
+  .cup-row{grid-template-columns:3.5em 1fr 2.6em;gap:.22em}
+  .cup-ribbon{font-size:1em}
+  .cup-row strong{font-size:1.04em}
+  .postcards{gap:.55em}
+}
+@media(max-width:395px){
+  .postcards{gap:.42em}
+  dialog.worlds .card{padding-inline:.6em}
+  dialog[class^=cup-] .primary{font-size:1em;padding-inline:.55em}
+}
+@media(max-height:530px) and (orientation:landscape){
+  #cup-entry{min-height:33px;top:calc(var(--safeT) + var(--round) + 2.05 * var(--u) + 10px);font-size:clamp(12px,3.35vh,16px)}
+  #dive{min-height:36px;bottom:calc(var(--safeB) + 3%)}
+  dialog.worlds .card{width:min(42em,88vw);padding:.65em .8em .98em}
+  .postcards{grid-template-columns:repeat(4,1fr);gap:.44em}
+  .postcard{aspect-ratio:.88}
+  .postcard .place{font-size:1.14em}
+  .postcard.zach .place{font-size:1.02em}
+  .island .how{margin:.3em!important;font-size:.94em!important}
+  #assist{min-height:32px;margin:.32em auto .06em}
+  dialog[class^=cup-] .card,dialog.pass .card{width:min(33em,87vw);padding:.7em 1.2em .82em}
+  .cup-lineup{gap:.18em;margin-bottom:.35em}
+  .cup-ribbon{margin-bottom:.4em}
+  .cup-lineup div{font-size:.94em;padding:.18em .45em}
+  .gold-cup{display:none}
+  #content .record{margin-top:.25em}
+}
+@media(max-height:359px) and (orientation:landscape){
+  .island dialog.help #content{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:space-evenly}
+  .island dialog.help #content .how{grid-column:1/-1}
+  .island dialog.help #content .keys small{margin-top:.28em}
+  .island dialog.help #assist{grid-column:1/-1}
+  .island dialog.help #choices{margin-top:.48em}
+  #cup-entry{top:calc(var(--safeT) + 2.05 * var(--u));right:calc(var(--safeR) + 8.8vh + var(--round)*3);font-size:17px;height:44px;width:44px;padding:.2em;rotate:0deg;border-radius:50%}
+  #cup-entry span{display:none}
+  .cup-ribbon{display:none}
+  .cup-home #content small br{display:none}
+  dialog[class^=cup-] #heading{font-size:1.87em;margin:.05em auto .22em}
+  .scorecard{margin:.35em 0}
+  .cup-row{padding-block:.29em}
+  .cup-result #content .result-stars{font-size:3.1em}
+  .worlds #heading{font-size:1.8em}
+  .seasons button svg{display:none}
+}
+@media(max-height:359px) and (orientation:landscape) and (pointer:fine){
+  .island dialog.help #assist{grid-column:1}
+}
+@media(max-height:284px) and (orientation:landscape){
+  .worlds #eyebrow,dialog[class^=cup-] #eyebrow{display:none}
+  .postcard{aspect-ratio:1.3}
+  dialog.worlds .card,dialog[class^=cup-] .card{padding-block:.45em .65em}
+  .cup-result #content .result-stars{font-size:2.2em}
+  dialog[class^=cup-] #choices{margin-top:.5em}
+}
+@media(max-width:530px) and (orientation:landscape){
+  #cup-entry{top:calc(var(--safeT) + var(--round) + 2.05 * var(--u) + 10px);right:var(--margin);width:36px;height:36px;min-height:36px;font-size:14px;padding:0;rotate:0deg}
+  #cup-entry span{display:none}
+}
 </style>
 </head>
 <body>
@@ -408,6 +597,7 @@ kbd{font:inherit;color:var(--ink);background:#ffefc5;border:2px solid #c68952;bo
     <linearGradient id="starGold" x2="0" y2="1"><stop stop-color="#fffbbb"/><stop offset=".42" stop-color="#ffea3a"/><stop offset="1" stop-color="#ff9204"/></linearGradient>
     <linearGradient id="faceWood" x2="0" y2="1"><stop stop-color="#ffcb66"/><stop offset=".12" stop-color="#ed9944"/><stop offset=".7" stop-color="#cd6426"/><stop offset="1" stop-color="#a3451b"/></linearGradient>
     <linearGradient id="faceIce" x2="0" y2="1"><stop stop-color="#d2ffff"/><stop offset=".2" stop-color="#5ce7fa"/><stop offset=".62" stop-color="#17a4eb"/><stop offset="1" stop-color="#0860ae"/></linearGradient>
+    <linearGradient id="facePalm" x2="0" y2="1"><stop stop-color="#e5ff85"/><stop offset=".22" stop-color="#53e8b6"/><stop offset=".69" stop-color="#02bfab"/><stop offset="1" stop-color="#028695"/></linearGradient>
     <linearGradient id="pinGold" x2=".4" y2="1"><stop stop-color="#fff191"/><stop offset="1" stop-color="#e7841a"/></linearGradient>
     <symbol id="i-restart" viewBox="0 0 40 40"><path d="M6 15A15 15 0 1 1 5 25Q4 21 8 21Q11 21 12 24A8.5 8.5 0 1 0 14 14L18 17Q20 20 16 20L5 20Q2 20 2 17L2 6Q2 3 5 5L8 9Z"/></symbol>
     <symbol id="i-sound" viewBox="0 0 40 40"><path d="M3 15Q3 13 6 13H10L18 6Q21 4 21 8V32Q21 36 18 34L10 27H6Q3 27 3 24Z"/><path d="M26 14Q31 20 26 26M31 9Q41 20 31 31" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" fill="none"/></symbol>
@@ -423,6 +613,9 @@ kbd{font:inherit;color:var(--ink);background:#ffefc5;border:2px solid #c68952;bo
     <symbol id="i-challenge" viewBox="0 0 40 40"><path d="M9 4V37M10 6Q17 1 24 6Q29 10 36 5V24Q30 28 23 24Q16 20 10 25Z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></symbol>
     <symbol id="i-share" viewBox="0 0 40 40"><path d="M8 20L31 7M8 20L31 33" fill="none" stroke="currentColor" stroke-width="4.5"/><circle cx="8" cy="20" r="7"/><circle cx="31" cy="7" r="7"/><circle cx="31" cy="33" r="7"/></symbol>
     <symbol id="i-copy" viewBox="0 0 40 40"><path d="M10 28H6V5H25V9" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="14" y="13" rx="4" width="21" height="24"/></symbol>
+    <symbol id="i-palm" viewBox="0 0 40 40"><path d="M19 16Q22 26 15 35Q9 35 4 39H36Q31 35 24 35Q26 25 21 16Q26 15 32 24Q33 16 26 14Q33 13 39 18Q38 7 25 10Q26 6 33 3Q24 -1 20 8Q15 -2 6 4Q14 6 15 10Q3 5 0 19Q9 13 14 14Q5 16 8 26Q12 19 19 16Z"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 40 40"><path d="M9 4H31Q32 23 23 26V31H30Q32 31 32 37H8Q8 31 11 31H17V26Q8 23 9 4Z"/><path d="M10 8H3Q3 21 14 21M30 8H37Q37 21 26 21" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M20 8L22 12L27 13L23 16L24 21L20 18L16 21L17 16L13 13L18 12Z" fill="#fff2b5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 40 40"><path d="M13 2H35L20 16H35L7 39L15 22H4Z"/></symbol>
     <symbol id="i-gesture" viewBox="0 0 76 58">
       <g stroke="#45231d" stroke-linecap="round" stroke-linejoin="round">
         <path d="M30 30L13 44M12 30L10 47L28 48" fill="none" stroke-width="13"/>
@@ -442,6 +635,9 @@ kbd{font:inherit;color:var(--ink);background:#ffefc5;border:2px solid #c68952;bo
     <picture><source media="(max-aspect-ratio: 4/5)" srcset="tall-moon.webp"><img src="moonlight.webp" alt=""></picture>
     <picture><source media="(max-aspect-ratio: 4/5)" srcset="tall-powder.webp"><img src="powder.webp" alt=""></picture>
     <picture><source media="(max-aspect-ratio: 4/5)" srcset="tall-lantern.webp"><img src="lantern.webp" alt=""></picture>
+    <picture><source media="(max-aspect-ratio: 4/5)" srcset="tall-mango.webp"><img src="mango.webp" alt=""></picture>
+    <picture><source media="(max-aspect-ratio: 4/5)" srcset="tall-reef.webp"><img src="reef.webp" alt=""></picture>
+    <picture><source media="(max-aspect-ratio: 4/5)" srcset="tall-boardwalk.webp"><img src="boardwalk.webp" alt=""></picture>
   </div>
   <canvas id="playfield" tabindex="0" role="application" aria-roledescription="game" aria-label="Turkey launch area. Drag down and left anywhere, then release to land in the tub. Arrow keys aim, Shift fine-tunes, Space launches. H opens instructions."></canvas>
   <button id="sign" aria-label="Level 1, open level select" title="Choose a level (L)">
@@ -471,13 +667,15 @@ kbd{font:inherit;color:var(--ink);background:#ffefc5;border:2px solid #c68952;bo
   </nav>
   <div id="brand">
     <img id="logo" src="logo.webp" alt="Turkey Plop!" draggable="false">
-    <button id="switch" aria-label="Play Snow Day"></button>
+    <button id="switch" aria-label="Worlds and Splash Cup"></button>
   </div>
   <button id="tip" class="outlined" title="How to play (H)" aria-label="How to play">
     <svg aria-hidden="true"><use href="#i-gesture"/></svg>
-    <span><span id="hint">Drag down &amp; left anywhere!</span><small>Release to launch<span class="keys"> &nbsp;·&nbsp; Or use arrows + Space</span></small></span>
+    <span><span id="hint">Drag down &amp; left anywhere!</span><small><span id="subhint">Release to launch</span><span class="keys"> &nbsp;·&nbsp; Or use arrows + Space</span></small></span>
   </button>
   <div id="forecast" class="outlined" aria-hidden="true" hidden></div>
+  <button id="dive" hidden>Get ready to dive</button>
+  <button id="cup-entry" title="Play Splash Cup" aria-label="Play Splash Cup"></button>
   <button id="help" class="round" title="How to play (H)" aria-label="Instructions">?</button>
   <div id="live" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
 </main>
@@ -497,6 +695,8 @@ kbd{font:inherit;color:var(--ink);background:#ffefc5;border:2px solid #c68952;bo
 const Lake = (() => {
   const origin = {x: 254, y: 474}, gravity = 1070, water = 689;
   const tick = 1 / 120, ball = 37, rim = 16, starReach = 66;
+  const windup=12*tick;
+  const launchTime=frame=>frame*tick+windup;
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(n, hi));
   const yTime = (speed, dy) => (speed + Math.sqrt(speed * speed + 2 * gravity * dy)) / gravity;
   const definitions = [
@@ -607,21 +807,99 @@ const Lake = (() => {
   function frozen(c,b){
     return !!c.thaw&&(!b||b.gateMask!==(1<<c.gates.length)-1||b.padMask!==(1<<c.pads.length)-1);
   }
+  // The red life ring is a real-time input. A tap folds the wings and
+  // stops horizontal travel. A melon float can redirect the dive upward.
+  function islandCourse([name,hint,x,speed,coast,marks,opts={}],index){
+    const c={name,hint,x,speed,index,island:true,y:547,radius:100,wind:0,move:0,rate:0,
+      logs:[],acorns:[],pads:[],before:[],after:[],...opts};
+    const segments=[],pads=[];
+    let time=0,vy=-speed,y=origin.y;
+    function arc(dt){
+      segments.push({time,vy,y});time+=dt;y+=dt*(vy+gravity*dt/2);vy+=gravity*dt;
+    }
+    for(const kick of c.before){
+      arc(yTime(-vy,529-y));
+      pads.push({time,kick});vy=-kick;
+    }
+    arc(coast);
+    const gateX=c.drop??c.x,gateTime=time;
+    c.dive={x:gateX,y,r:index<3?62:56,ry:index<3?103:86,requires:(1<<c.before.length)-1};
+    const vx=(gateX-origin.x)/time-c.wind*time/2;
+    c.solution={vx,vy:-speed};
+    vy=c.returnX?345:640;
+    arc(yTime(-vy,(c.after.length?529:c.y-rim)-y));
+    const restart=time;
+    for(const [j,kick] of c.after.entries()){
+      pads.push({time,kick});vy=-kick;
+      arc(yTime(kick,(j===c.after.length-1?c.y-rim:529)-y));
+    }
+    const duration=time-restart;
+    const takeoff=c.returnX??gateX;
+    const exit=duration?(x-takeoff)/duration-c.wind*duration/2:0;
+    const atX=t=>t<=gateTime?origin.x+t*(vx+c.wind*t/2):
+      t<=restart?gateX+(takeoff-gateX)*(t-gateTime)/(restart-gateTime):takeoff+(t-restart)*(exit+c.wind*(t-restart)/2);
+    c.pads=pads.map((p,i)=>({x:atX(p.time),y:529+ball,w:82,kick:p.kick,
+      exit:i===c.before.length?exit:null}));
+    c.springs=c.pads.map(p=>p.kick);
+    c.stars=marks.map(t=>{
+      const s=segments.findLast(s=>s.time<=t),dt=t-s.time;
+      return {x:atX(t),y:s.y+dt*(s.vy+gravity*dt/2)};
+    });
+    c.stars.push({x:gateX,y:c.dive.y});
+    c.flight=time;
+    return c;
+  }
+  const island=[
+    ['Cannonball','Aim through the red ring!',1080,756,1,[.26,.61],{radius:110}],
+    ['Castle Cove','Clear the sandcastle!',1150,730,1.04,[.26,.72],{logs:[[690,337]]}],
+    ['Melon Skip','Dive onto the melon!',1187,641,.705,[.335,1.7],{drop:678,after:[692]}],
+    ['Puff Patrol','Duck under the pufferfish!',1180,486,.62,[.3,1.47],{drop:695,after:[738],acorns:[[496,164]],logs:[[938,419]]}],
+    ['Swell Rider','Bounce first, then dive!',1112,504,.847,[.425,1.455],{before:[795],wind:85,logs:[[858,438]]}],
+    ['Reef Lights','Watch the drifting bath!',1040,785,.992,[.26,.64],{wind:-130,move:122,rate:1.16,radius:97,logs:[[725,335]]}],
+    ['High Tide','Dive for a double bounce!',1192,713,.875,[.408,2.89],{drop:620,after:[597,660],acorns:[[890,189]]}],
+    ['Cross Current','Tailwind! Time your drop.',1081,480,.71,[.47,1.355],{before:[739],wind:121,acorns:[[499,214]],move:126,rate:1.3,radius:94}],
+    ['Sunset Switch','Bounce, dive, bounce!',1204,567,.76,[.485,2.93],{before:[738],drop:881,after:[674],acorns:[[560,188]],radius:91}],
+    ['Paradise Plop','Two bounces, one last dive!',1127,489,.83,[.49,1.59],{before:[626,817],wind:-51,move:108,rate:1.33,radius:92,logs:[[770,510]],acorns:[[446,192]]}]
+  ].map(islandCourse);
+  const zach=[islandCourse(['Zach’s Hot Dog Hop','Dive backward for the Z!',1178,775,1.045,[.39,1.96],
+    {zach:true,drop:1115,returnX:480,after:[445],radius:101}],0)];
+  function canDive(c,b){
+    const d=c.dive;
+    return !!(d&&b&&!b.blocked&&b.diveTick<0&&!b.outcome&&(b.padMask&d.requires)===d.requires&&
+      Math.abs(b.x-d.x)<=d.r&&Math.abs(b.y-d.y)<=d.ry);
+  }
   const tubAt = (c, t) => ({x:c.x+c.move*Math.sin((t-c.flight)*c.rate), y:c.y});
   function shot(v) {
     return {x:origin.x, y:origin.y, vx:v.vx, vy:v.vy, time:0, mask:0, jumps:0,
       blocked:false, obstacle:null, hit:null, lastPad:-1, padMask:0, capMiss:null,
-      gateMask:0,gateMiss:null,lastGate:-1,crossing:null, offset:null, outcome:null};
+      gateMask:0,gateMiss:null,lastGate:-1,crossing:null, offset:null, outcome:null,
+      steps:0,diveTick:-1,diving:false,diveNear:null,passedRing:false};
   }
   // Used both in the preview and in play. Integrate constant acceleration
   // exactly between contacts, including time left over after a bounce.
-  function step(b, c, now) {
+  function step(b, c, now, diveAt=-1) {
     let px=b.x, py=b.y;
     const h=tick;
     b.hit = null;
-    b.time += h;
-    b.x += b.vx*h+c.wind*h*h/2;
-    b.vx += c.wind*h;
+    if(c.dive&&!b.blocked&&b.diveTick<0){
+      const d=c.dive,dx=px-d.x,dy=py-d.y;
+      if(!b.diveNear||Math.abs(dx)<Math.abs(b.diveNear.dx))b.diveNear={dx,dy};
+      if(canDive(c,b)){
+        b.passedRing=true;
+        // The preview chooses the tick nearest the middle of the ring.
+        // Actual taps and replays supply an exact flight tick.
+        const center=dx>=-b.vx*h/2||Math.abs(dy+h*(b.vy+gravity*h/2))>d.ry;
+        if(diveAt===b.steps||(diveAt===null&&center)){
+          b.diveTick=b.steps;b.diving=true;b.hit='dive';b.mask|=4;
+          b.vy=c.returnX?345:640;
+          b.vx=c.returnX?(c.returnX-b.x)/yTime(-b.vy,529-b.y):0;
+        }
+      }
+    }
+    b.time += h;b.steps++;
+    const wind=b.diving?0:c.wind;
+    b.x += b.vx*h+wind*h*h/2;
+    b.vx += wind*h;
     b.y += b.vy*h+gravity*h*h/2;
     b.vy += gravity*h;
     if(c.gates&&!b.blocked)for(let i=0;i<c.gates.length;i++){
@@ -661,6 +939,12 @@ const Lake = (() => {
       const remaining = h*(b.y-plane)/(b.y-py);
       b.y = plane - p.kick*remaining + gravity*remaining*remaining/2;
       b.vy = -p.kick + gravity*remaining;
+      if(b.diving&&p.exit!=null){
+        b.diving=false;
+        if(c.returnX)b.x=p.x;
+        b.x+=remaining*(p.exit+c.wind*remaining/2);
+        b.vx=p.exit+c.wind*remaining;
+      }
       b.hit = 'spring';
       b.jumps++;
       b.lastPad=i;
@@ -685,7 +969,7 @@ const Lake = (() => {
       }
     }
     for (let i=0; i<3; i++) {
-      if(i===2&&frozen(c,b))continue;
+      if(i===2&&(c.island||frozen(c,b)))continue;
       const star = c.stars[i];
       if (Math.hypot(star.x-b.x,star.y-b.y) <= starReach) b.mask |= (1<<i);
     }
@@ -706,11 +990,11 @@ const Lake = (() => {
     }
     return b;
   }
-  function trace(c, v, now=0) {
+  function trace(c, v, now=0, diveAt=null) {
     const b = shot(v);
     const points = [{x:b.x,y:b.y}];
     while (!b.outcome) {
-      step(b,c,now+b.time);
+      step(b,c,now+b.time,diveAt);
       points.push({x:b.x,y:b.y,hit:b.hit});
     }
     return {points, end:b};
@@ -721,12 +1005,13 @@ const Lake = (() => {
   // Give long bouncing shots more horizontal finger travel on a narrow
   // screen. Vertical aim, shot limits and the flight itself stay unchanged.
   function touchGain(c,sx,sy) {
+    if(c.island)return clamp(sy/sx,1,2.1);
     if(c.winter)return clamp(sy/sx,1,2.75);
     return c.pads.length && sy/sx>1.78 ? clamp(c.flight/1.55,1,2.2) : 1;
   }
   const power = v => clamp((Math.hypot(v.vx,v.vy)-310)/950,0,1);
   const count = mask => (mask&1) + ((mask>>1)&1) + ((mask>>2)&1);
-  return {origin, gravity, water, tick, windup:12*tick, clamp, courses, snow, frozen, tubAt, shot, step, trace, pull, touchGain, power, count};
+  return {origin, gravity, water, tick, windup, launchTime, clamp, courses, snow, island, zach, canDive, frozen, tubAt, shot, step, trace, pull, touchGain, power, count};
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = Lake;
 
@@ -945,15 +1230,56 @@ function turkeyPuppet(D) {
     line('M-89 6L-95 3M-92 13L-99 10M-93 21L-101 18','#731635',4);
     line('M-61 8Q-51 9 -38 5','#ff9652',3);
   }
+  function snorkel(){
+    const pipe='M-33 4C-79 1 -59 -35 -74 -73L-82 -93';
+    line(pipe,'#312134',21);line(pipe,'#ff8f0d',14);
+    line('M-53 -4C-68 -20 -59 -49 -75 -80','#ffed4f',8);
+    line('M-65 -39L-68 -56','#fffdd0',2.4);
+    push(-82,-91,1,-.37);
+    D.rect(-12,-12,24,23,6,vertical(-12,11,'#ff9571','#ff3820','#cb113a'),'#42212b',4);
+    line('M-8 -4H7','#ffb88a',3);pop();
+  }
+  function swimMask(){
+    const edge='#293047',a='M-27 -31Q-9 -39 11 -30Q32 -39 46 -30Q56 -22 52 1Q46 23 20 14L12 9L1 17Q-23 28 -35 9Q-45 -19 -27 -31Z';
+    line('M-54 -7L-32 -12',edge,20);line('M-54 -7L-32 -12','#07cfc8',12);
+    line('M-52 -10L-36 -14','#b8fff8',3);
+    path(a,vertical(-36,22,'#fff','#79fffb4b','#26beef24','#39add867'),edge,10);
+    line(a,vertical(-31,17,'#fff5a9','#00ffd9','#00c4bd','#1798ab'),5.4);
+    line('M-29 -26Q-15 -37 2 -30M18 -30Q32 -35 42 -30','#fffefa',3.8);
+    line('M-29 -17L-33 -10M-20 -21L-30 -1M23 -19L18 -12','#ffffffbf',3);
+    line('M4 -10Q10 -15 18 -11','#173f50',5);
+    line('M5 -11Q10 -15 17 -12','#24f6da',2.3);
+    D.rect(-50,-19,10,18,2,'#ffbe26',edge,2.5);
+  }
+  function pearlCrown(){
+    path('M-41 -44L-48 -82L-26 -65L-7 -104L12 -66L37 -88L33 -45Z',
+      vertical(-98,-43,'#fff6a8','#ffc600','#f97f16'),cocoa,4);
+    path('M-36 -56Q-4 -66 32 -56L31 -44Q-2 -53 -37 -42Z','#039eac',cocoa,3);
+    for(const [x,y,r] of [[-48,-82,6],[-7,-104,8],[37,-88,6],[-26,-52,5],[16,-53,5],[-6,-61,13]]){
+      dot(x,y,r,radial(x-r*.3,y-r*.4,r*1.5,'white','#fff8cd','#ffacc2','#9455ab'),cocoa,2.5);
+      dot(x-r*.2,y-r*.35,r*.31,'white');
+    }
+    twinkle(-7,-109,11,'white');twinkle(35,-88,8,'#fff9b9');
+  }
+  function chefsHat(){
+    const chef='#5a2421';
+    path('M-50 -35L-59 -65C-79 -71 -68 -109 -43 -103Q-25 -135 0 -112Q31 -126 41 -99C71 -97 65 -64 43 -61L41 -38Q-1 -49 -50 -35Z',
+      vertical(-115,-36,'#fffbeb','#fff','#e6e4e9','#ead7c5'),chef,4.7);
+    line('M-33 -86Q-34 -73 -26 -62M22 -86Q25 -73 18 -62M-3 -99V-68','#dbcdd1',4.5);
+    path('M-55 -56Q-8 -70 46 -56L45 -33Q1 -43 -51 -30Z',vertical(-64,-31,'#ff7459','#ef3920','#be1314'),chef,4);
+    line('M-43 -51L-42 -35M-26 -54L-25 -39M21 -54L20 -39M38 -51L36 -38','#fffbe0',6);
+    dot(-3,-51,14,'#ffc32d',chef,2.5);
+    line('M-9 -58H3L-8 -44H3','#982312',4);
+  }
   return function drawTurkey(t, pose={}) {
-    const {fly=0, angle=0, pull=0, hit=0, happy=false, king=false, idle=1, surprise=0,winter=false}=pose;
+    const {fly=0, angle=0, pull=0, hit=0, happy=false, king=false, idle=1, surprise=0,winter=false,island=false,dive=false}=pose;
     const breathe=Math.sin(t*3.9)*idle;
     const blink=(t+1.3)%3.72<.13 || (t+1.3)%11.16>10.91;
-    const flap=fly*Math.sin(t*24);
+    const flap=dive?-.7:fly*Math.sin(t*24);
     push(0,0,1,angle);
     push(-30,17,1,Math.sin(t*2.6)*.042*idle+fly*.14);
     for(let i=0;i<7;i++) {
-      const fan=(1-fly*.28-pull*.095);
+      const fan=dive?.38:(1-fly*.28-pull*.095);
       const a=-.86+(i-3)*.346*fan-.12*fly;
       const scale=1.01-.021*(i-3)*(i-3);
       push(0,0,.99,a,scale);
@@ -976,17 +1302,25 @@ function turkeyPuppet(D) {
       line('M-39 0Q-23 12 -4 11','#ffbc65',3);
     }
     push(20+pull*5,-39-breathe*1.8+pull*5,1.06,-.045+.026*Math.sin(t*3)*idle+.21*pull+fly*.065+hit*.4);
+    if(island&&!pose.zach)decal('tube',-105,-117,88,144,snorkel);
     decal('face',-65,-81,126,158,head);
     eye(29,-6,.845,.2,blink,happy);
     eye(-6,-4,1.035,1-pull*2,blink,happy);
     push(0,-pull*1.5,1,-.04*pull);
-    line('M-22 -28 Q-16 -35 -7 -32 M25 -32 Q33 -36 39 -29',cocoa,4.2);
+    if(island&&!pose.zach)decal('goggles',-68,-46,135,85,swimMask);
+    else line('M-22 -28 Q-16 -35 -7 -32 M25 -32 Q33 -36 39 -29',cocoa,4.2);
     pop();
     beak(Math.min(1,fly*.76+surprise+hit+(happy?.8:0)));
-    if(winter){
+    if(pose.zach){
+      decal('chef',-77,-132,148,112,chefsHat);
+      if(king){push(-6,-78,.72,-.17);crown();pop()}
+    }else if(winter){
       if(king)decal('icecrown',-61,-128,115,104,frostCrown);
       else decal('knit',-68,-128,130,115,woolHat);
-    }else if(king)crown();
+    }else if(king){
+      if(island)decal('pearlcrown',-61,-129,117,105,pearlCrown);
+      else crown();
+    }
     pop();pop();pop();
   };
 }
@@ -1520,6 +1854,192 @@ function winterLake(D){
 }
 
 
+// Tropical props. Sprites are cached separately from their moving pieces.
+function tropics(D){
+  const {push,pop,path,line,ellipse,dot,alpha,vertical,linear,radial,decal,glow,twinkle,tau,pi,clip,rect,star}=D;
+  const ink='#432139';
+  function lifesaver(ready){
+    const fill=ready?['#ceff64','#69de26','#118754']:['#ff8965','#ff4136','#bf1833'];
+    const rope=ready?'#13602d':ink;
+    dot(0,4,76,'#1f416835',rope,5);
+    dot(0,0,75,vertical(-76,72,'#fff8df','#f6f7fe','#eecdad','#f1b366'),rope,4);
+    for(let i=0;i<4;i++){
+      push(0,0,1,i*pi*.5);
+      path('M-31 -66Q0 -80 31 -66L17 -38L-17 -38Z',
+        vertical(-74,-42,...fill),rope,2);
+      line('M-23 -64Q-13 -69 -3 -69','#fff8c7',4);
+      line('M-28 -60L-20 -44','#fffaef',2);pop();
+    }
+    dot(0,0,48,radial(0,-23,77,'#f6ffff','#55eaff','#0aa6cf','#1478b5'),rope,4);
+    line('M-36 17Q-26 40 2 40Q20 40 33 23','#affffd',4);
+    line('M-58 -31Q-52 -45 -41 -51M42 -52L51 -42','#fff',5);
+    for(let i=0;i<4;i++){
+      push(0,0,1,(i+.5)*pi*.5);
+      line('M-9 -75Q0 -70 9 -75','#bc815b',2.5);pop();
+    }
+  }
+  function ring(t,lit,ready){
+    const color=ready?'#8dff55':lit?'#fff28b':'#fff5cb';
+    glow(0,0,104,ready?'#a7ff35ef':lit?'#ffff9bda':'#99ffff82');
+    if(lit||ready)dot(0,0,83+Math.sin(t*5)*3,null,color,5);
+    push(0,0,1,.09*Math.sin(t*3));
+    decal(ready?'ready-ring':'life-ring',-82,-80,164,166,()=>lifesaver(ready));pop();
+    star(0,-1,ready?40:33,.14*Math.sin(t*3));
+    twinkle(-52,-47,9+Math.cos(t*4)*3,'white');twinkle(47,36,6+Math.sin(t*5)*3,'#ffffa7');
+    push(0,74+Math.sin(5*t)*4);
+    path('M-25 -12L0 1L25 -12L25 6L0 21L-25 6Z',vertical(-10,18,'white',ready?'#baf715':'#ffec40','#ffa419'),ink,4);
+    line('M-18 -3L0 7L18 -3','#fff',3);
+    pop();
+  }
+  function seed(x,y,rot){
+    push(x,y,1,rot);
+    path('M0 -7Q9 6 0 7Q-10 5 0 -7','#452033');
+    dot(-1,2,1.4,'#de8d74');pop();
+  }
+  function melonBody(){
+    ellipse(0,109,93,12,'#05435e61');
+    ellipse(0,108,85,11,null,'#c0fff8',3);
+    const shell='M-87 16C-88 142 87 142 87 16Z';
+    path(shell,linear(-88,5,88,5,'#348035','#9ade36','#d0f354','#95cf1c','#318f37','#126b3b'),ink,5);
+    push();clip(shell);
+    for(let i=-3;i<=3;i++){
+      push(i*26,55,1,-i*.13);
+      path('M-7 -51L-3 -30L-9 -20L-6 -5L-9 0L-4 12L-7 27L6 58L4 25L10 10L4 -3L8 -17L3 -26L7 -41Z','#0b753b');
+      line('M-14 -27L-14 -12M-13 3L-12 11','#ddff86',2.6);pop();
+    }
+    pop();
+    ellipse(0,12,89,35,'#72cd39',ink,4.5);
+    ellipse(0,11,84,31,'#fff0bc');
+    ellipse(0,11,76,26,vertical(-12,41,'#ed174b','#ff7462','#fe3541'));
+    line('M-64 4Q-41 -10 -22 -6M-16 -6L-9 -7','#ffc28a',4);
+    for(const k of [[-55,14,-.87],[-33,24,-.59],[-12,24,-.2],[14,24,.2],[33,21,.6],[53,13,.78],[-17,3,2.8],[17,3,-2.8]])seed(...k);
+    line('M-63 53Q-59 66 -50 71','#dbff7d',4);
+    path('M38 102Q62 98 81 104T106 102Q88 117 72 112T38 102Z','#ccffff');
+  }
+  function melon(t,press){
+    push(0,press*29,1+.1*press,0,1-.26*press);
+    decal('melon',-108,-30,218,165,melonBody);pop();
+    const q=(t*.94)%1;
+    push(0,-32-q*23);alpha(Math.sin(q*pi));
+    line('M-17 5L0 -7L17 5',ink,10);line('M-17 5L0 -7L17 5','#f6ff87',5);pop();
+  }
+  function castleTop(){
+    path('M-55 -6L-32 -7L-32 8L-12 8L-12 -8L12 -8L12 8L32 8L32 -7L55 -6L53 29L43 39H-43L-53 29Z',
+      linear(-53,0,53,0,'#ffa451','#ffdb82','#ffefbd','#fbbe5b','#b55221'),'#69301f',4);
+    line('M-51 1H-38M-7 -3L7 -3M-25 14H-16M21 14H36','#fffdd7',5);
+    path('M-49 25L-30 30L32 30L52 25L42 40L-45 40Z','#aa542793');
+    for(const x of [-23,21]){
+      ellipse(x,23,3.2,2.2,'#d58632');dot(x+7,20,1.7,'#ffe9ae');
+    }
+  }
+  function castle(h,t){
+    const edge='#653321';
+    ellipse(0,h,86,13,'#1540665a');ellipse(0,h,88,13,null,'#dcffff',2.5);
+    push(0,0,1,0,h/242);
+    path('M-44 11H44L62 236Q0 250 -63 236Z',linear(-60,0,61,0,'#dc7831','#ffba56','#ffe59c','#ffc866','#c05b27'),edge,5);
+    path('M-49 110Q13 124 51 105L52 119Q-4 135 -50 124Z','#d7843a');
+    path('M-50 126L-36 130L-49 220L-59 220Z','#fff7af');
+    line('M-32 51L-35 92M-35 100L-35 102','#fff3a2',6);
+    for(let i=0;i<22;i++){
+      const x=Math.sin(i*18.83+i*.78)*42,y=48+i*8;
+      dot(x,y,i%3+1,i%2?'#db8638':'#ffeab0');
+    }
+    path('M-20 238L-19 184C-17 151 20 151 20 184L22 239Z',vertical(162,240,'#562538','#984125','#d27431'),edge,4);
+    path('M-11 95V74C-11 57 11 57 11 74V95Z','#813825','#db8737',3);
+    pop();
+    decal('sand-top',-62,-16,124,68,castleTop);
+    push(-45,h-7,1,.27);
+    for(let i=0;i<5;i++){push(0,0,1,i*tau/5);path('M-7 0L0 -20L7 0Z','#f45846',edge,2);pop()}
+    dot(0,0,8,'#f56642');dot(-2,-2,3,'#ffae77');pop();
+    ellipse(0,h,66+3*Math.cos(t*4),9,null,'#c2ffff',3);
+  }
+  function fishBody(){
+    for(let i=0;i<12;i++){
+      push(0,0,1,i*pi/6);
+      path('M-11 -42L0 -68L10 -41Z',vertical(-68,-42,'#fff8ab','#f8404b'),ink,3.5);pop();
+    }
+    dot(0,0,52,radial(-15,-25,80,'#ffcb77','#fe716e','#ef1453','#941643'),ink,4);
+    path('M-46 10Q-33 -8 -9 9Q4 13 25 0Q38 -2 44 8C28 57 -33 56 -46 10Z','#ffddb1');
+    for(const s of [-1,1]){
+      push(17*s,-9,s,0,1);
+      ellipse(0,0,14,17,'white',ink,3.5);
+      ellipse(-4,3,6,9,ink);dot(-6,0,2.5,'white');
+      line('M-15 -11L11 -25',ink,5);pop();
+    }
+    ellipse(0,18,15,11,'#ff6776',ink,3);
+    ellipse(0,18,7,5,'#702245');line('M-7 14L-2 12','#ffd4bb',2);
+    line('M-36 -25L-28 -33M-18 -37L-14 -38','#fff3bc',4);
+  }
+  function puffer(t,shake){
+    push(0,3*Math.sin(3*t),1,shake*.33);
+    for(const s of [-1,1]){
+      push(s*40,10,s,.21*s*Math.sin(t*8),1);
+      path('M0 -12Q34 -21 25 -3Q36 15 3 8Z','#ffbd46',ink,3);
+      line('M6 -4L21 -6M8 2L19 4','#e76122',2.8);pop();
+    }
+    decal('puffer',-73,-74,146,148,fishBody);pop();
+  }
+  function breeze(t,w,h,u,dusk){
+    for(let i=0;i<27;i++){
+      const f=Math.sin(i*9.7+t*(1.5+i%4*.4));
+      if(f<.14)continue;
+      const x=w*((i*.59231)%1),y=h*(.807+.19*((i*.7361)%1));
+      if(dusk)glow(x,y,20*u,'#40fcff9e');
+      twinkle(x,y,(i%3+5)*u*f,dusk?'#89fffa':'#fffccc');
+    }
+    for(let i=0;i<14;i++){
+      const x=w*((i*.653+t*.012)%1),y=h*(.25+.5*((i*.147)%1))+.048*h*Math.sin(t*.8+i*22);
+      const a=Math.sin(i*3.15+1.2*t)*.5+.5;
+      if(dusk)glow(x,y,16*u,'#ffb83a83');
+      dot(x,y,(1.5+a*2)*u,dusk?'#ffd651':'#fffdce85');
+    }
+  }
+  function hotDog(){
+    const bun=vertical(-36,24,'#fff5ad','#ffb742','#e77716','#ad3a12');
+    path('M-83 -6Q-92 -47 -49 -46C-3 -35 57 -48 68 -45Q93 -40 83 5L68 22H-62Z',bun,'#632711',5);
+    line('M-72 -24Q-68 -38 -50 -37M38 -34L62 -36','#fffaad',5);
+    path('M-83 -11Q-62 -28 -41 -12Q-12 -29 7 -13Q30 -25 40 -14Q74 -30 89 -5L54 20L-66 16Z','#74c434',ink,3.5);
+    const sausage='M-90 -29C-60 -20 23 -12 77 -31C102 -41 115 3 87 11C39 28 -46 27 -95 10C-118 3 -110 -34 -90 -29Z';
+    path(sausage,vertical(-30,21,'#ff8b3e','#f43e1e','#bd1a11','#8a1816'),'#541e16',5);
+    line('M-100 -11Q-96 -23 -85 -20M85 -25Q96 -23 96 -16','#ffbf89',4.4);
+    line('M-86 0L-93 5M86 -9L93 1M-80 -7L-75 -16','#991a15',3.8);
+    path('M-81 6Q-72 -6 -49 -1Q4 10 59 -6Q88 -12 83 18Q79 49 9 51Q-76 55 -84 19Z',
+      vertical(-2,48,'#fff2a2','#ffbd50','#ee871c','#bd4e0a'),'#692311',5);
+    line('M-70 12Q-65 6 -48 9M-35 12L-25 13M49 8L65 4','#ffeea2',5);
+    for(let i=0;i<11;i++)ellipse(-65+13*i,22+7*Math.sin(i*1.8),3.2,1.8,'#ffde7f',null,0,i*.9);
+    const zig='M-69 -7Q-57 -24 -47 -12T-22 -9T1 -9T25 -11T48 -14T71 -18';
+    line(zig,'#9f3513',12);line(zig,'#ffcb02',9);
+    push(0,-2);line(zig,'#fff979',3.5);pop();
+  }
+  function frank(t,press){
+    ellipse(0,115,107,14,'#14333880');
+    ellipse(0,113,106+3*Math.cos(t*4),14,null,'#fffae1',3);
+    push(0,0,1,0,1);
+    const tray='M-94 34L-76 104Q0 122 74 104L95 34Z';
+    path(tray,vertical(34,111,'#fff6be','#fff8e1','#ffd898'),ink,5);
+    push();clip(tray);
+    for(let j=0;j<3;j++)for(let i=-5;i<=5;i++)if((i+j)%2===0)rect(i*20-10,44+22*j,20,22,0,'#e32e29');
+    pop();
+    line('M-84 70Q0 92 84 68','#8e201a66',5);pop();
+    push(0,19+press*28,1+press*.1,0,1-.2*press);
+    decal('frank',-114,-54,228,112,hotDog);pop();
+    const q=(t*.9)%1;
+    push(0,-36-q*20);alpha(Math.sin(q*pi));
+    line('M-17 5L0 -7L17 5',ink,10);line('M-17 5L0 -7L17 5','#fff87c',6);pop();
+  }
+  function snack(t,lit){
+    glow(0,0,74,lit?'#fffbbdf2':'#ffde5fc5');
+    if(lit)dot(0,0,54,null,'#fff8a0',3.4);
+    push(0,0,.45,-.45+.064*Math.sin(t*2));
+    decal('frank',-114,-54,228,112,hotDog);pop();
+    star(27,20,17,-.1);
+    twinkle(-38,-20,7+2*Math.sin(t*4),'#fff');
+    twinkle(30,-37,6+3*Math.cos(t*3),'#fff1a6');
+  }
+  return {breeze,ring,melon,puffer,castle,frank,snack};
+}
+
+
 // Original, short foley cues only. No background music or sampled recordings.
 function makeFoley() {
   let ac, bus, buffer, enabled=true;
@@ -1588,6 +2108,11 @@ function makeFoley() {
       case 'boost':
         glide(0,470,4500,.39,.56,'noise',.063);
         glide(.018,245,1680,.35,.25,'sine',.048);break;
+      case 'ready':
+        glide(0,730,1040,.15,.14);glide(.026,1370,1460,.17,.06);break;
+      case 'dive':
+        glide(0,920,90,.33,.25,'sine',.032);
+        glide(0,5700,380,.43,.53,'noise',.071);break;
       case 'warp':
         glide(0,1870,140,.19,.21,'sine',.02);
         glide(.08,130,2400,.44,.6,'noise',.08);
@@ -1719,7 +2244,7 @@ function lakeEffects(D,forest,S) {
 function gameRenderer(canvas,S,previewShot) {
   const g=canvas.getContext('2d');
   const D=studio(g),bird=turkeyPuppet(D),hand=wristPuppet(D),bath=springBath(D),plants=forest(D),fx=lakeEffects(D,plants,S);
-  const snow=winterLake(D);
+  const snow=winterLake(D),beach=tropics(D);
   const {push,pop,alpha,vertical,line,ellipse,dot,glow,twinkle,star,label,tau,pi}=D;
   const {clamp,origin}=Lake;
   const sign=document.getElementById('sign');
@@ -1744,21 +2269,23 @@ function gameRenderer(canvas,S,previewShot) {
     for(const [x,y] of c.acorns) {
       const a=X(x),b=Y(y);
       push(a,b,Math.min(u,sx*1.09));
-      line('M0 -6000 L0 -71','#52261c',8);
-      line('M-0.7 -6000 L-0.7 -71','#d48431',4.5);
+      if(!c.island){
+        line('M0 -6000 L0 -71','#52261c',8);
+        line('M-0.7 -6000 L-0.7 -71','#d48431',4.5);
+      }
       const dt=S.t-S.bumpTime;
-      (c.winter?snow.crystal:plants.acorn)(t,dt<.5?Math.sin(dt*32)*(1-2*dt):0);
+      (c.island?beach.puffer:c.winter?snow.crystal:plants.acorn)(t,dt<.5?Math.sin(dt*32)*(1-2*dt):0);
       pop();
     }
     for(const [x,y] of c.logs) {
       push(X(x),Y(y),sx);
-      (c.winter?snow.cliff:plants.stump)((h*.844-Y(y))/sx,t);pop();
+      (c.island?beach.castle:c.winter?snow.cliff:plants.stump)((h*.844-Y(y))/sx,t);pop();
     }
     for(let i=0;i<c.pads.length;i++) {
       const p=c.pads[i],dt=S.t-(S.padTimes[i]??-10);
       const sc=sx*p.w/83;
       push(X(p.x),Y(p.y),sc,0,Math.max(sc,(h*.844-Y(p.y))/121));
-      plants.spring(t,dt<.3?Math.sin(dt*10.5):0);pop();
+      (c.zach?beach.frank:c.island?beach.melon:plants.spring)(t,dt<.3?Math.sin(dt*10.5):0);pop();
     }
     c.gates?.forEach((p,i)=>{
       const lit=S.aiming&&(preview?.end.gateMask>>i&1),dt=S.t-(S.gateTimes[i]??-10);
@@ -1776,10 +2303,11 @@ function gameRenderer(canvas,S,previewShot) {
     const skip=aim?46:107;
     let distance=0, next=(skip+stepSize*((t*.74)%1))*u;
     let px=X(points[0].x),py=Y(points[0].y);
-    let pastHit=false,hitPoint=null;
+    let pastHit=false,hitPoint=null,afterDive=false;
     for(let i=1;i<points.length;i++){
       const p=points[i];
       const x=X(p.x),y=Y(p.y);
+      if(p.hit==='dive')afterDive=true;
       if(p.hit==='warp'){px=x;py=y;next=distance+stepSize*u;continue}
       const len=Math.hypot(x-px,y-py);
       distance+=len;
@@ -1792,7 +2320,7 @@ function gameRenderer(canvas,S,previewShot) {
         next+=stepSize*u;
         push(qx,qy);alpha((dim?.46:.99)*(showAll?1:clamp((299-distance/u)/138,0,1)));
         dot(0,1.7*u,r+1.2*u,'#364b6d58');
-        dot(0,0,r,pastHit?'#ff754b':aim&&trace.end.outcome==='tub'?'#fff7af':'#fffff6');
+        dot(0,0,r,pastHit?'#ff754b':S.course.zach?'#ffe225':afterDive?'#ccff74':aim&&trace.end.outcome==='tub'?'#fff7af':'#fffff6');
         pop();
       }
       px=x;py=y;
@@ -1837,6 +2365,12 @@ function gameRenderer(canvas,S,previewShot) {
       const a=t*2.48+i*2.05;
       const lit=S.aiming&&(preview?.end.mask>>i&1);
       push(X(p.x),Y(p.y)+Math.sin(a)*u*4,u);
+      if(i===2&&c.island){
+        const ready=S.mode==='fly'&&Lake.canDive(c,S.b);
+        if(ready)glow(0,0,160,'#83ff4beb');
+        beach.ring(t,lit,ready);pop();return;
+      }
+      if(c.zach){beach.snack(t,lit);pop();return}
       if(i===2&&Lake.frozen(c,S.aiming?preview?.end:S.b)){
         glow(0,0,82,'#73f3ffab');
         snow.frozenStar(t);pop();return;
@@ -1865,7 +2399,7 @@ function gameRenderer(canvas,S,previewShot) {
       // The bird rides the same wrist pivot as the palm until takeoff.
       push(-133,150,1,.29*pull);push(133,-150);
       ellipse(-2,82,65,12,'#8c311844');
-      bird(t,{pull,idle:S.quiet?0:1,angle:-.13*pull,king:S.perfect,winter:S.course.winter});
+      bird(t,{pull,idle:S.quiet?0:1,angle:-.13*pull,king:S.perfect,winter:S.course.winter,island:S.course.island,zach:S.course.zach});
       pop();pop();
     }
     hand(t,pull,S.gauge,snap,true);
@@ -1874,16 +2408,25 @@ function gameRenderer(canvas,S,previewShot) {
   function flight(t) {
     const b=S.b;
     if(S.mode!=='fly')return;
-    S.trail.forEach((p,i)=>{
+    if(!S.course.zach)S.trail.forEach((p,i)=>{
       const q=(i+1)/S.trail.length;
       push(X(p.x),Y(p.y),u);alpha(q*.65);
       dot(0,0,3+15*q,'#fff7bf');dot(0,0,2+9*q,'#fffffa');pop();
     });
     const from=Math.min(u,sx*1.23);
     push(X(b.x),Y(b.y),from+(.73*u-from)*clamp(b.time/.19,0,1));
-    const angle=b.blocked?(S.t-S.bumpTime)*7:Math.atan2(b.vy,b.vx)*.43;
-    bird(t,{fly:1,angle,hit:b.blocked?1:0,idle:0,king:S.perfect,winter:S.course.winter});
+    const angle=b.blocked?(S.t-S.bumpTime)*7:b.diving?Math.min(1.53,.2+(b.steps-b.diveTick)*.14):Math.atan2(b.vy,b.vx)*.43;
+    const reverse=S.course.zach&&b.diving;
+    if(reverse)g.scale(-1,1);
+    bird(t,{fly:1,angle:reverse?.47:angle,hit:b.blocked?1:0,idle:0,king:S.perfect,winter:S.course.winter,island:S.course.island,dive:b.diving,zach:S.course.zach});
     pop();
+    if(S.course.dive&&Lake.canDive(S.course,b)){
+      push(X(b.x),Y(b.y),u);
+      ellipse(0,0,95,95,null,'#115135',10);
+      ellipse(0,0,95,95,null,'#adff39',6);
+      line('M-20 91L0 108L20 91','#164536',15);
+      line('M-20 91L0 108L20 91','#edff94',9);pop();
+    }
   }
   function drawTub(t) {
     const win=S.mode==='win',age=S.age;
@@ -1895,7 +2438,7 @@ function gameRenderer(canvas,S,previewShot) {
     const occupant=win?()=>{
       const y=-22+145*Math.exp(-age*9)-Math.sin(age*13)*14*Math.exp(-age*3);
       push(4,y,.8/size,Math.sin(age*7)*.05,.82);
-      bird(t,{happy:true,king:S.perfect,winter:S.course.winter});pop();
+      bird(t,{happy:true,king:S.perfect,winter:S.course.winter,island:S.course.island,zach:S.course.zach});pop();
     }:null;
     bath(t,occupant,aim,win?Math.sin(age*20)*Math.exp(-age*4):0);
     pop();
@@ -1919,13 +2462,24 @@ function gameRenderer(canvas,S,previewShot) {
       Y(b.y-Math.min(0,b.vy)**2/(2*Lake.gravity))<signHeight+87*u;
     sign.classList.toggle('high',Boolean(high));
     g.clearRect(0,0,w,h);
-    if(c.winter){if(!S.quiet)snow.air(t,w,h,u,c.index>=5)}
+    if(c.island){if(!S.quiet)beach.breeze(t,w,h,u,c.index>=5)}
+    else if(c.winter){if(!S.quiet)snow.air(t,w,h,u,c.index>=5)}
     else fx.air(t,w,h,u,c.index>=10);
     const preview=S.mode==='idle'||S.mode==='aim'?previewShot():null;
+    if(c.zach&&S.trail.length){
+      const stripe=new Path2D();
+      stripe.moveTo(X(origin.x),Y(origin.y));
+      for(const p of S.trail)stripe.lineTo(X(p.x),Y(p.y));
+      push();
+      if(S.mode==='miss')alpha(1-S.age);
+      line(stripe,'#953214',14*u);
+      line(stripe,'#ffbb06',10*u);
+      g.translate(0,-2*u);line(stripe,'#fff458',4*u);pop();
+    }
     ground(t,c,preview);
     drawTub(t);
     if(preview){
-      trajectory(t,preview,c.index===0||S.showPrevious||S.aiming,S.aiming);
+      trajectory(t,preview,(!S.cup&&c.index===0)||S.showPrevious||S.aiming,S.aiming);
     }
     pickups(t,c,preview);
     launcher(t);flight(t);
@@ -1943,6 +2497,14 @@ const canvas=byId('playfield'),dialog=byId('dialog'),tip=byId('tip');
 const forecast=byId('forecast'),live=byId('live');
 const {tick,clamp,origin,tubAt,count}=Lake;
 let courses=Lake.courses;
+const worlds={
+  classic:{title:'Classic',levels:Lake.courses,levelKey:'level',scoreKey:'best',icon:'leaf',offset:0,sign:'LEVEL',chapters:['Maple Morning','Sunset Cove','Moonlight Lake']},
+  snow:{title:'Snow Day',levels:Lake.snow,levelKey:'snowLevel',scoreKey:'snowBest',icon:'flake',offset:3,sign:'SNOW',chapters:['Sugarpine Springs','Lantern Lake']},
+  island:{title:'Island Hop',levels:Lake.island,levelKey:'islandLevel',scoreKey:'islandBest',icon:'palm',offset:5,sign:'ISLAND',chapters:['Mango Bay','Neon Reef']},
+  zach:{title:'Zach’s Hot Dog Hop',levels:Lake.zach,levelKey:'zachLevel',scoreKey:'zachBest',icon:'bolt',offset:7,sign:'ZACH'}
+};
+function world(){return courses===Lake.zach?'zach':courses===Lake.island?'island':courses===Lake.snow?'snow':'classic'}
+function meta(){return worlds[world()]}
 const foley=makeFoley();
 const storageKey='turkey-plop.save.v1';
 function readSave(){
@@ -1951,16 +2513,29 @@ function readSave(){
   const good=n=>Number.isInteger(n)&&n>=0&&n<=3;
   const scores=(list,n)=>Array.from({length:n},(_,i)=>good(list?.[i])?list[i]:-1);
   const stage=(v,n)=>Number.isInteger(v)?clamp(v,0,n-1):0;
-  return {best:scores(raw.best,Lake.courses.length),level:stage(raw.level,Lake.courses.length),
-    snowBest:scores(raw.snowBest,Lake.snow.length),snowLevel:stage(raw.snowLevel,Lake.snow.length),
-    season:raw.season==='snow'?'snow':'classic',sound:raw.sound!==false};
+  const save={season:typeof raw.season==='string'&&Object.hasOwn(worlds,raw.season)?raw.season:'classic',
+    sound:raw.sound!==false,autoDive:raw.autoDive===true};
+  for(const {levelKey,scoreKey,levels} of Object.values(worlds)){
+    save[scoreKey]=scores(raw[scoreKey],levels.length);
+    save[levelKey]=stage(raw[levelKey],levels.length);
+  }
+  return save;
 }
 const saved=readSave();
+let seenIsland=false;
+try{seenIsland=localStorage.getItem('turkey-plop.seen.island')==='1'}catch{}
+function seenWorlds(){
+  seenIsland=true;
+  try{localStorage.setItem('turkey-plop.seen.island','1')}catch{}
+  byId('switch').classList.remove('discover');
+  byId('switch').removeAttribute('aria-description');
+}
 function storeSave() {
   try{localStorage.setItem(storageKey,JSON.stringify(saved))}catch{}
 }
 function winter(){return courses===Lake.snow}
-function records(snow=winter()){return snow?saved.snowBest:saved.best}
+function island(){return courses===Lake.island||courses===Lake.zach}
+function records(id=world()){return saved[worlds[id].scoreKey]}
 function unlocked(scores=records()){
   const first=scores.indexOf(-1);
   return first===-1?scores.length-1:first;
@@ -1970,7 +2545,7 @@ function goal(){return courses.length*3}
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
 const S={
   course:null, mode:'idle', frame:0, now:0, t:0, age:0, v:{vx:615,vy:-715}, pointer:null,
-  challenge:null, watch:null, launchFrame:0, gateTimes:[],
+  challenge:null, watch:null, cup:null, launchFrame:0, gateTimes:[],diveAt:-1,
   keyAim:false, beforeAim:null, bent:0, gauge:0, b:null, attempts:0, showPrevious:false,
   trail:[], effects:[], padTimes:[], bumpTime:-2, holdTarget:null, mask:0, perfect:false,
   get aiming(){return (S.mode==='aim'&&S.pointer?.moved)||S.keyAim},
@@ -2014,15 +2589,29 @@ function gateHint(b){
   const gate=kind==='warp'?'portal':'ring';
   return 'Aim '+(b.gateMiss.offset>0?'higher':'lower')+' at the '+gate;
 }
+function diveHint(c,b){
+  if(b.passedRing&&b.diveTick<0)return 'Tap when the ring turns green!';
+  if(b.blocked)return b.obstacle==='stump'?'Aim over the sandcastle!':'Duck below the pufferfish!';
+  if(b.diveTick>=0){
+    if(b.capMiss)return b.capMiss.offset<0?'Dive a little later!':'Dive a little earlier!';
+    if(c.move&&b.offset!==null)return b.offset<0?'Wait for the tub to drift left.':'Wait for the tub to drift right.';
+    return b.offset<0?'Dive a little later!':'Dive a little earlier!';
+  }
+  if(b.capMiss&&b.capMiss.index<c.before.length)return b.capMiss.offset<0?'Pull farther left for the melon.':'Use less distance for the melon.';
+  if(!b.diveNear||b.diveNear.dx< -c.dive.r)return 'Pull farther left to reach the ring.';
+  return b.diveNear.dy>0?'Pull down more for height.':'Aim lower at the ring.';
+}
 function previewShot(){
   const {course:c,v,now}=S;
   if(!preview||c!==preview.c||v!==preview.v||(c.move&&now!==preview.now)){
-    preview={c,v,now,trace:Lake.trace(c,v,now+Lake.windup)};
+    preview={c,v,now,trace:Lake.trace(c,v,Lake.launchTime(S.frame))};
   }
   if(S.aiming){
     const b=preview.trace.end,kind=landing(b);
     const thaw=kind==='tub'&&Lake.frozen(c,b)?c.thaw+' to thaw star 3!':'';
-    const label=kind==='tub'?'In the tub · '+count(b.mask)+' of 3 stars':
+    const label=c.island&&kind==='tub'&&b.diveTick>=0?'Dive for '+count(b.mask)+' of 3 stars!':
+      kind==='tub'?'In the tub · '+count(b.mask)+' of 3 stars':
+      c.island?diveHint(c,b):
       b.gateMiss?gateHint(b):
       c.winter&&kind==='stump'?'Ice ahead':c.winter&&kind==='acorn'?'Crystal ahead':
       kind==='short'&&b.capMiss?capHint(b):
@@ -2045,16 +2634,21 @@ function setScore(mask) {
   const row=byId('progress');
   if(!row.childElementCount)row.innerHTML=stars(0);
   for(let i=0;i<3;i++)row.children[i].classList.toggle('earned',Boolean((mask>>i)&1));
-  byId('sign').setAttribute('aria-label',(winter()?'Snow Day · ':'')+'Level '+(S.course.index+1)+', '+count(mask)+' of 3 stars. Choose a level');
+  byId('sign').setAttribute('aria-label',(world()==='classic'?'':meta().title+' · ')+'Level '+(S.course.index+1)+', '+count(mask)+' of 3 stars. '+(S.cup?'Cup scores':'Choose a level'));
 }
 function hint(text,gesture=false) {
   byId('hint').textContent=text;
+  byId('subhint').textContent=island()?(saved.autoDive?'Drag to aim · Auto dive on':S.course.zach?'Drag to aim · Tap on green!':'Release, then tap on green!'):'Release to launch';
+  byId('tip').querySelector('.keys').textContent=island()?' · Space to launch and dive':' · Or use arrows + Space';
   tip.classList.toggle('text-only',!gesture);
-  return text+(gesture?' Release to launch.':'');
+  return text+(gesture?' '+byId('subhint').textContent:'');
 }
 function levelHint() {
   const c=S.course;
+  if(S.cup)return hint(c.island?(saved.autoDive?'Aim for the ring · Auto dive':'Tap on green to dive!'):c.name+' · One toss!');
   if(S.challenge)return hint((S.challenge.score?'Match '+S.challenge.score+(S.challenge.score===1?' star':' stars'):'Land in the tub')+' · '+c.name);
+  if(c.zach)return hint('Zach’s Hot Dog Hop!',true);
+  if(c.island)return hint(c.index===0?'Drag down & left to aim!':c.hint,c.index===0);
   if(c.winter)return hint(c.index===0?'Drag down & left to hit the ring!':c.hint,c.index===0);
   if(c.index===0)return hint('Drag down & left anywhere!',true);
   return hint([
@@ -2066,6 +2660,7 @@ function levelHint() {
 }
 function missHint(b) {
   const c=S.course,kind=landing(b);
+  if(c.island)return diveHint(c,b);
   if(b.gateMiss)return gateHint(b)+'!';
   if(c.winter&&kind==='stump')return 'Ice! Go higher or use the gate.';
   if(c.winter&&kind==='acorn')return 'Crystal! Aim lower to slip under.';
@@ -2091,6 +2686,7 @@ function state(mode) {
   tip.disabled=mode!=='idle'||S.keyAim;
   tip.setAttribute('aria-hidden',String(tip.disabled));
   if(!S.aiming)clearForecast();
+  if(mode!=='fly')byId('dive').hidden=true;
 }
 function dropPointer(){
   const p=S.pointer;
@@ -2100,43 +2696,60 @@ function dropPointer(){
 function resetThrow(retry=false) {
   const advice=retry?missHint(S.b):null;
   dropPointer();
-  Object.assign(S,{keyAim:false,beforeAim:null,b:null,trail:[],holdTarget:null,padTimes:[],gateTimes:[],bumpTime:-2,bent:0,gauge:0});
+  Object.assign(S,{keyAim:false,beforeAim:null,b:null,trail:[],holdTarget:null,padTimes:[],gateTimes:[],bumpTime:-2,bent:0,gauge:0,diveAt:-1});
   setScore(0);state('idle');
   S.showPrevious=retry;
   if(!retry){S.effects=[];return levelHint()}
   say('Splash! Try again. '+hint(advice));
 }
 function defaultVelocity(){
-  return S.course.index===0?{...S.course.solution}:S.course.winter?{vx:436,vy:-574}:{vx:601,vy:-640};
+  return S.course.index===0&&!S.cup?{...S.course.solution}:island()?{vx:643,vy:-673}:winter()?{vx:436,vy:-574}:{vx:601,vy:-640};
 }
 function startLevel(i) {
   if(dialog.open)dialog.close();
-  if(S.challenge)i=S.challenge.course.index;
+  if(S.cup)i=S.cup.lineup[S.cup.round].index;
+  else if(S.challenge)i=S.challenge.course.index;
   else {
     i=clamp(i,0,unlocked());
-    saved.season=winter()?'snow':'classic';
-    saved[winter()?'snowLevel':'level']=i;storeSave();
+    saved.season=world();
+    saved[meta().levelKey]=i;storeSave();
   }
   S.course=courses[i];S.frame=0;S.now=0;S.attempts=0;S.watch=null;
-  S.perfect=total()===goal()&&!S.challenge;S.newCrown=false;
+  S.perfect=total()===goal()&&!S.challenge&&!S.cup;S.newCrown=false;
   S.v=defaultVelocity();
   document.body.classList.toggle('winter',winter());
+  document.body.classList.toggle('island',island());
+  document.body.classList.toggle('zach',!!S.course.zach);
+  document.body.classList.toggle('in-cup',!!S.cup);
   document.body.classList.toggle('duel',!!S.challenge);
-  byId('lake').querySelectorAll('img').forEach((img,ix)=>img.classList.toggle('show',ix===(winter()?3:0)+Math.floor(i/5)));
-  byId('level-name').textContent=(winter()?'SNOW ':'LEVEL ')+(i+1);
+  byId('lake').querySelectorAll('img').forEach((img,ix)=>img.classList.toggle('show',ix===meta().offset+Math.floor(i/5)));
+  byId('level-name').textContent=S.cup?'CUP '+(S.cup.round+1)+'/3':S.course.zach?'ZACH':meta().sign+' '+(i+1);
+  canvas.setAttribute('aria-label','Turkey launch area. Drag down and left, then release. Arrow keys aim, Shift fine-tunes, Space launches. '+
+    (island()?'Tap or press Space when the ring turns green to dive. ':'')+'H opens instructions.');
   const btn=byId('switch');
-  btn.innerHTML=icon(S.challenge?'challenge':winter()?'leaf':'flake')+(S.challenge?'Challenge':winter()?'Classic':'Snow Day')+icon('next');
-  btn.title=S.challenge?'View challenge':winter()?'Play Classic':'Play Snow Day';
+  if(!seenIsland&&island()&&!S.cup&&!S.challenge)seenWorlds();
+  btn.classList.toggle('discover',!seenIsland&&!S.cup&&!S.challenge);
+  if(btn.classList.contains('discover'))btn.setAttribute('aria-description','New worlds include Island Hop and Zach’s Hot Dog Hop.');
+  else btn.removeAttribute('aria-description');
+  btn.innerHTML=icon(S.challenge?'challenge':S.cup?'cup':meta().icon)+(S.challenge?'Challenge':S.cup?cupPlayer():'Worlds')+icon('next');
+  btn.title=S.challenge?'View challenge':S.cup?'Cup scores':'Worlds and Splash Cup';
   btn.setAttribute('aria-label',btn.title);
+  byId('reset').disabled=!!S.cup;
+  byId('levels').innerHTML=icon(S.cup?'cup':'levels');
+  byId('levels').setAttribute('aria-label',S.cup?'Cup menu':'Choose a level');
+  byId('levels').title=S.cup?'Cup menu':'Choose a level (L)';
   const instruction=resetThrow();
-  say((winter()?'Snow Day. ':'')+'Level '+(i+1)+'. '+S.course.name+'. '+instruction);
+  say(S.course.zach?instruction:(S.cup?cupPlayer()+'. ':'')+meta().title+'. Level '+(i+1)+'. '+S.course.name+'. '+instruction);
 }
 function launch() {
   if(!['aim','idle'].includes(S.mode)||dialog.open)return;
   dropPointer();S.keyAim=false;S.beforeAim=null;
+  if(S.cup)S.v={vx:+S.v.vx.toFixed(3),vy:+S.v.vy.toFixed(3)};
   if(!S.watch)S.attempts++;
   S.launchFrame=S.frame;S.showPrevious=true;
   S.b=Lake.shot(S.v);
+  S.diveAt=S.watch?S.challenge.diveAt:saved.autoDive?null:-1;
+  byId('dive').dataset.ready='';
   S.windup=S.bent;
   S.gauge=Lake.power(S.v);
   foley.play('launch');
@@ -2146,6 +2759,30 @@ function launch() {
 function effect(kind,x,y,extra={}) {
   S.effects.push({kind,x,y,born:S.t,seed:Math.random()*100,...extra});
 }
+function diveNow(){
+  if(S.mode!=='fly'||!island()||S.watch||dialog.open||S.diveAt!==-1)return;
+  if(Lake.canDive(S.course,S.b))S.diveAt=S.b.steps;
+  else if(S.b.diveTick<0&&S.b.x<S.course.dive.x){
+    byId('dive').textContent='Wait for green!';
+    say('Wait for the ring to turn green.');
+  }
+}
+function diveUI(){
+  const b=S.b,d=S.course.dive,btn=byId('dive');
+  if(!d||S.watch||b.diveTick>=0||b.blocked||b.x>d.x+d.r){btn.hidden=true;return}
+  const ready=Lake.canDive(S.course,b);
+  if(btn.dataset.ready===String(ready))return;
+  btn.hidden=false;btn.dataset.ready=String(ready);
+  btn.textContent=S.diveAt===null?'Auto dive':ready?'DIVE! Tap now':'Get ready to dive';
+  if(ready){foley.play('ready');say(S.diveAt===null?'Auto dive.':'Tap or press Space now!')}
+}
+function playRate(){
+  if(S.mode!=='fly'||!island()||S.watch||S.diveAt!==-1)return 1;
+  const b=S.b,d=S.course.dive;
+  if(!b.blocked&&b.diveTick<0&&Math.abs(b.x-d.x)<d.r+32&&Math.abs(b.y-d.y)<d.ry+45)
+    return clamp((d.r*2)/Math.max(1,b.vx)/.93,.15,.55);
+  return 1;
+}
 function finish() {
   const b=S.b, c=S.course;
   if(b.outcome==='tub'){
@@ -2154,7 +2791,7 @@ function finish() {
     effect('splash',x,y,{good:true});effect('word',x,y-126,{text:'PLOP!'});
     foley.play('plop');
     const score=count(b.mask);
-    if(!S.challenge){
+    if(!S.challenge&&!S.cup){
       records()[c.index]=Math.max(score,records()[c.index]);
       S.newCrown=!S.perfect&&total()===goal();
       S.perfect=total()===goal();
@@ -2168,8 +2805,12 @@ function finish() {
     effect('word',x,Lake.water-98,{text:'SPLOOSH!'});
     foley.play('splash');state('miss');
   }
+  if(S.cup)scoreCupTurn();
 }
 function update() {
+  // Finish the wrist animation first. Each flight starts on the next tick,
+  // using the same time origin as previews and shared shots.
+  const inFlight=S.mode==='fly';
   S.t+=tick;S.age+=tick;
   if(S.mode!=='win')S.now=++S.frame*tick;
   const bend=S.aiming ? .36+.64*Lake.power(S.v) : (S.pointer ? .08 : 0);
@@ -2183,19 +2824,23 @@ function update() {
     S.gauge+=(target-S.gauge)*(S.aiming?.26:.08);
   }
   S.effects=S.effects.filter(f=>S.t-f.born<1.25);
-  if(S.mode==='fly') {
+  if(inFlight) {
     const b=S.b,c=S.course;
     const frozen=Lake.frozen(c,b);
-    Lake.step(b,c,S.now-tick);
+    Lake.step(b,c,Lake.launchTime(S.launchFrame)+b.time,S.diveAt);
+    if(c.island)diveUI();
     if(frozen&&!Lake.frozen(c,b))effect('thaw',c.stars[2].x,c.stars[2].y);
     if(b.hit==='warp')S.trail=[];
     if((S.trail.length===0 || b.time-S.trail[S.trail.length-1].time>.016)) {
       S.trail.push({x:b.x,y:b.y,time:b.time});
-      if(S.trail.length>17)S.trail.shift();
+      if(!c.zach&&S.trail.length>17)S.trail.shift();
     }
-    if(b.hit==='spring') {
+    if(b.hit==='dive'){
+      effect('burst',b.x,b.y);effect('boing',b.x,b.y-88,{text:c.zach?'ZAP!':'DIVE!'});
+      foley.play('dive');
+    }else if(b.hit==='spring') {
       S.padTimes[b.lastPad]=S.t;
-      effect('boing',b.x,b.y-45);
+      effect('boing',b.x,b.y-45,{text:c.zach?'HOT DOG!':'BOING!'});
       foley.play('jump');
     } else if (b.hit==='boost'||b.hit==='warp') {
       const g=c.gates[b.lastGate];
@@ -2216,6 +2861,8 @@ function update() {
       foley.play('star',count(b.mask));
     }
     if(b.outcome)finish();
+  } else if(S.cup&&['win','miss'].includes(S.mode)){
+    if(S.age>1&&!dialog.open)showCupResult();
   } else if(S.watch&&['win','miss'].includes(S.mode)&&S.age>1.02&&!dialog.open)endWatch();
   else if(S.mode==='miss' && S.age>.84)resetThrow(true);
   else if(S.mode==='win' && S.age>1.03 && !dialog.open)showResult();
@@ -2225,19 +2872,28 @@ function update() {
 // A link describes a throw. The receiver always simulates the throw locally
 // and derives the score, even on courses they haven't unlocked yet.
 const shareBase='https://mikereisig-sys.github.io/turkey-plop/';
+const codeFor={classic:'c',snow:'s',island:'i',zach:'z'};
+const worldFor={c:'classic',s:'snow',i:'island',z:'zach'};
 function parseShot(hash){
-  const m=/^#shot\/([sc])(\d{1,2})\/(\d{3}(?:\.\d{1,16})?)\/(\d{3}(?:\.\d{1,16})?)\/(\d{1,10})$/.exec(hash);
+  const m=/^#shot\/([sciz])(\d{1,2})\/(\d{3}(?:\.\d{1,16})?)\/(\d{3}(?:\.\d{1,16})?)\/(\d{1,10})(?:\/(\d{1,3}))?$/.exec(hash);
   if(!m)return null;
-  const course=(m[1]==='s'?Lake.snow:Lake.courses)[Number(m[2])-1];
-  const v={vx:Number(m[3]),vy:-Number(m[4])},frame=Number(m[5]);
+  const id=worldFor[m[1]],course=worlds[id].levels[Number(m[2])-1];
+  const v={vx:Number(m[3]),vy:-Number(m[4])};
+  let frame=Number(m[5]);
   if(!course||v.vx<200||v.vx>962||v.vy> -240||v.vy< -858)return null;
-  const b=Lake.trace(course,v,(frame+12)*tick).end;
-  if(b.outcome!=='tub')return null;
-  return {course,v,frame,score:count(b.mask),mask:b.mask};
+  const diveAt=Number(m[6])||-1;
+  let b=Lake.trace(course,v,Lake.launchTime(frame),diveAt).end;
+  // Early versions moved the bird on the last tick of the wrist animation.
+  // Preserve their shots right at the edge of a drifting tub.
+  if(b.outcome!=='tub'&&!course.island&&course.move&&frame>0&&m[6]===undefined){
+    b=Lake.trace(course,v,Lake.launchTime(--frame),diveAt).end;
+  }
+  if(b.outcome!=='tub'||b.diveTick!==diveAt)return null;
+  return {id,course,v,frame,score:count(b.mask),mask:b.mask,diveAt};
 }
 function shotLink(){
   const frame=S.course.move?S.launchFrame:0;
-  const make=(x,y)=>'#shot/'+(winter()?'s':'c')+(S.course.index+1)+'/'+x+'/'+y+'/'+frame;
+  const make=(x,y)=>'#shot/'+codeFor[world()]+(S.course.index+1)+'/'+x+'/'+y+'/'+frame+(island()?'/'+Math.max(0,S.b.diveTick):'');
   const short=make(+S.v.vx.toFixed(3),+(-S.v.vy).toFixed(3));
   // Preserve full precision for a shot right on the lip of the bath.
   const parsed=parseShot(short);
@@ -2246,30 +2902,34 @@ function shotLink(){
 }
 function visit(hash){
   const challenge=parseShot(hash);
-  const snow=challenge?challenge.course.winter:hash==='#snow'?true:hash==='#classic'?false:saved.season==='snow';
-  courses=snow?Lake.snow:Lake.courses;
-  S.challenge=challenge;
-  startLevel(snow?saved.snowLevel:saved.level);
+  const id=challenge?challenge.id:Object.hasOwn(worlds,hash.slice(1))?hash.slice(1):saved.season;
+  courses=worlds[id].levels;
+  S.challenge=challenge;S.cup=null;
+  startLevel(saved[meta().levelKey]);
   if(challenge)showChallenge();
+  else if(hash==='#cup'||hash.startsWith('#cup/'))showCupHome(hash);
   else if(hash.startsWith('#shot/')){
     say(hint('That shot link could not be played. Try a toss!'));
   }
 }
-function switchSeason(snow,level){
-  const hash=snow?'#snow':'#classic';
-  if(level!==undefined)saved[snow?'snowLevel':'level']=level;
-  try{history.replaceState(null,'',hash)}catch{location.hash=hash}
+function route(hash){
+  try{history.replaceState(null,'',hash)}catch{if(location.hash!==hash){location.hash=hash;return}}
   visit(hash);
 }
-function leaveChallenge(){switchSeason(saved.season==='snow')}
+function switchSeason(id,level){
+  if(level!==undefined)saved[worlds[id].levelKey]=level;
+  route('#'+id);
+}
+function leaveChallenge(){switchSeason(saved.season)}
 function badge(){
   if(S.watch){endWatch();return}
+  if(S.cup){showCupMenu();return}
   if(S.challenge)showChallenge();
-  else switchSeason(!winter());
+  else showWorlds();
 }
 function scoreText(n){return n+(n===1?' star':' stars')}
 function levelTitle(){
-  return (winter()?'Snow Day':'Classic')+' '+(S.course.index+1)+' · '+S.course.name;
+  return S.course.zach?'Bonus · '+meta().title:meta().title+' '+(S.course.index+1)+' · '+S.course.name;
 }
 function showChallenge(){
   const {score,mask}=S.challenge;
@@ -2315,17 +2975,20 @@ function shareAction(){
 function showShare(){
   const url=shotLink(),n=count(S.mask);
   const text=n?'Can you match my '+scoreText(n)+' on '+S.course.name+'?':'Can you land in the tub on '+S.course.name+'?';
+  sharePanel(url,text,'Send a shot',levelTitle(),'Friends can watch your throw and play this level right away.','The link includes only this level and throw.',showResult);
+}
+function sharePanel(url,text,title,subtitle,description,privacy,back){
   const native=typeof navigator.share==='function';
-  modal('share','Send a shot',levelTitle(),
-    '<p>'+text+'</p><small>Friends can watch your throw and play this level right away.</small>'+
+  modal('share',title,subtitle,
+    '<p>'+text+'</p><small>'+description+'</small>'+
     '<input id="shot-link" type="text" aria-label="Challenge link" readonly spellcheck="false">'+
-    '<small id="copy-status" role="status">The link includes only this level and throw.</small>'+
+    '<small id="copy-status" role="status">'+privacy+'</small>'+
     '<button class="subaction" id="back">Back to result</button>',
     [['Copy link','copy',copyShot,true],...(native?[['Share','share',shareShot,true]]:[])]);
   const field=byId('shot-link'),status=byId('copy-status');
   field.value=url;
   field.addEventListener('click',select);
-  command(byId('back'),showResult);
+  command(byId('back'),back);
   if(native)byId('choices').firstElementChild.classList.add('secondary');
   function select(){field.focus();field.select();field.setSelectionRange(0,url.length)}
   async function copyShot(){
@@ -2343,6 +3006,159 @@ function showShare(){
     try{await navigator.share({title:'Turkey Plop!',text,url})}
     catch(e){if(e.name!=='AbortError')await copyShot()}
   }
+}
+
+
+// The same UTC date produces the same set on every device. A challenge
+// carries its date and three inputs. Its point total is never trusted.
+function cupDay(){return Math.floor(Date.now()/86400000)}
+function cupLineup(day){
+  return [Lake.courses[day%15],Lake.snow[(day*3+2*Math.floor(day/15))%10],Lake.island[(day*7+Math.floor(day/150))%10]];
+}
+function cupScore(c,b){
+  const hit=b.outcome==='tub',n=Lake.count(b.mask);
+  const center=hit?Math.max(0,100-Math.round(100*Math.abs(b.offset)/c.radius)):0;
+  return {points:n*100+(hit?100:0)+center,hit,n,center};
+}
+function cupEncode(c,v,frame,diveTick){
+  return [Math.round(v.vx*1000),Math.round(-v.vy*1000),c.move?frame:0,Math.max(0,diveTick)].join('-');
+}
+function cupParse(hash){
+  if(hash.length>148||!/^#cup\/\d{1,6}(?:\/\d{6}-\d{6}-\d{1,10}-\d{1,3}){3}$/.test(hash))return null;
+  const [,date,...shots]=hash.split('/'),day=Number(date);
+  if(day<1||day>999999)return null;
+  const lineup=cupLineup(day),turns=[];
+  for(const [i,shot] of shots.entries()){
+    const [x,y,frame,d]=shot.split('-').map(Number);
+    if(x<200000||x>962000||y<240000||y>858000||(!lineup[i].move&&frame!==0))return null;
+    const c=lineup[i],v={vx:x/1000,vy:-y/1000},diveAt=d||-1;
+    const result=Lake.trace(c,v,Lake.launchTime(frame),diveAt).end;
+    if(result.diveTick!==diveAt)return null;
+    turns.push({...cupScore(c,result),shot});
+  }
+  return {day,turns};
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={cupLineup,cupScore,cupParse,cupEncode};
+function cupTotal(turns){return turns.reduce((sum,turn)=>sum+turn.points,0)}
+function cupDate(day){
+  return new Date(day*86400000).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+}
+function cupPlayer(p=S.cup.player){return S.cup.duo?(p?'Berry':'Mango'):'Solo'}
+function cupSlots(turns){
+  return '<span class="cup-slots">'+[0,1,2].map(i=>'<span>'+ (turns[i]?.points??'–')+'</span>').join('')+'</span>';
+}
+function cupRow(name,turns,k){
+  return '<div class="cup-row team-'+k+'"><span>'+name+'</span>'+cupSlots(turns)+'<strong>'+cupTotal(turns)+'</strong></div>';
+}
+function cupBoard(){
+  const m=S.cup;
+  return '<div class="scorecard">'+cupRow(cupPlayer(0),m.turns[0],0)+
+    (m.duo?cupRow(cupPlayer(1),m.turns[1],1):m.rival?cupRow('Friend',m.rival,1):'')+'</div>';
+}
+let cupRecord;
+function recordFor(day){
+  if(!cupRecord){
+    try{cupRecord=cupParse(localStorage.getItem('turkey-plop.cup.v1')||'')}catch{}
+  }
+  return cupRecord?.day===day?cupTotal(cupRecord.turns):null;
+}
+function cupRoute(day,turns){return '#cup/'+day+'/'+turns.map(t=>t.shot).join('/')}
+function showCupHome(hash){
+  const invite=cupParse(hash),day=invite?.day??cupDay(),lineup=cupLineup(day);
+  const best=recordFor(day);
+  const labels=['classic','snow','island'];
+  const title=invite?'Beat '+cupTotal(invite.turns)+'!':'Splash Cup';
+  const html='<div class="cup-ribbon">'+icon('cup')+'<span>3 rounds · 1 toss each</span></div>'+
+    '<div class="cup-lineup">'+lineup.map((course,i)=>'<div class="'+labels[i]+'">'+icon(worlds[labels[i]].icon)+'<span>'+course.name+'</span>'+
+    (invite?'<em>'+invite.turns[i].points+'</em>':'')+'</div>').join('')+'</div>'+
+    '<small>100 per star · 100 for the tub<br>Up to 100 more for a center landing.</small>'+
+    (best!==null?'<p class="record">Solo best · '+best+' / 1500</p>':'')+
+    (hash!=='#cup'&&!invite?'<small>This link is incomplete. Play today’s cup instead.</small>':'');
+  const start=duo=>beginCup(day,duo,duo?null:invite?.turns);
+  modal('cup-home',title,(invite?'Friend’s cup':'Daily lineup')+' · '+cupDate(day),html,[
+    [invite?'Challenge':'Solo','next',()=>start(false),true],['2 players','cup',()=>start(true),true]
+  ]);
+  byId('choices').lastElementChild.classList.add('secondary');
+}
+function beginCup(day,duo,rival){
+  S.challenge=null;
+  S.cup={day,duo,rival:rival||null,lineup:cupLineup(day),turns:[[],[]],round:0,player:0};
+  enterCupTurn();
+}
+function enterCupTurn(){
+  const m=S.cup;
+  courses=[Lake.courses,Lake.snow,Lake.island][m.round];
+  m.current=null;
+  startLevel(m.lineup[m.round].index);
+  document.body.classList.toggle('berry-turn',!!m.player);
+  if(m.duo){
+    modal('pass',m.round===0&&!m.player?'Mango goes first!':'Pass to '+cupPlayer()+'!',
+      'Round '+(m.round+1)+' / 3 · '+S.course.name,
+      cupBoard()+'<p>One toss each. Take turns on this device.</p>',
+      [['Ready','next',()=>{dialog.close();say(cupPlayer()+' to play. '+levelHint())},true]]);
+  }
+}
+function scoreCupTurn(){
+  const m=S.cup;if(!m||m.current)return;
+  const turn={...cupScore(S.course,S.b),shot:cupEncode(S.course,S.v,S.launchFrame,S.b.diveTick)};
+  m.turns[m.player].push(turn);m.current=turn;
+  say(cupPlayer()+' scored '+turn.points+' points.');
+}
+function showCupResult(){
+  const m=S.cup,r=m.current;
+  const done=m.round===2&&(!m.duo||m.player===1);
+  const html='<div class="stars result-stars" aria-label="'+r.n+' of 3 stars">'+stars(S.mask,true)+'</div>'+
+    '<small>Stars +'+r.n*100+' · '+(r.hit?'Tub +100 · Center +'+r.center:'Missed the tub')+'</small>'+cupBoard();
+  modal('cup-result','+'+r.points+' points',cupPlayer()+' · Round '+(m.round+1)+' / 3',html,
+    [[done?'Final scores':m.duo?'Pass phone':'Next round','next',()=>{
+      if(done){showCupFinal();return}
+      if(m.duo&&m.player===0)m.player=1;
+      else {m.player=0;m.round++}
+      enterCupTurn();
+    },true]]);
+}
+function showCupFinal(){
+  const m=S.cup,a=cupTotal(m.turns[0]),b=m.rival?cupTotal(m.rival):cupTotal(m.turns[1]);
+  const winner=m.duo&&b>a?1:0;
+  let title,sub;
+  if(m.duo){
+    title=a===b?'A tie!':cupPlayer(winner)+' wins!';
+    sub='Local match · '+cupDate(m.day);
+  }else{
+    title=m.rival?(a===b?'A tie!':a>b?'You win!':'Friend wins!'):a+' / 1500';
+    const previous=recordFor(m.day);
+    if(m.day===cupDay()&&(previous===null||a>previous)){
+      const code=cupRoute(m.day,m.turns[0]);
+      cupRecord=cupParse(code);
+      try{localStorage.setItem('turkey-plop.cup.v1',code)}catch{}
+    }
+    sub=m.day===cupDay()?'Solo best · '+recordFor(m.day):'Splash Cup · '+cupDate(m.day);
+  }
+  const turns=m.turns[winner];
+  modal('cup-final',title,sub,'<div class="gold-cup">'+icon('cup')+'</div>'+cupBoard()+
+    '<button class="subaction" id="send-cup">'+icon('share')+'Challenge a friend</button>',[
+      ['My game','levels',leaveChallenge,true],['Rematch','restart',()=>beginCup(m.day,m.duo,m.rival),true]
+    ]);
+  byId('choices').firstElementChild.classList.add('secondary');
+  command(byId('send-cup'),()=>sharePanel(shareBase+cupRoute(m.day,turns),
+    'Can you beat '+cupTotal(turns)+' in Splash Cup?', 'Send a cup',cupDate(m.day)+' · 3 rounds',
+    'Friends get the same three courses and your score to beat.',
+    'The link contains only the date and throws.',showCupFinal));
+}
+function showCupMenu(){
+  const m=S.cup;
+  if(m.current){showCupResult();return}
+  modal('cup-menu','Splash Cup',cupPlayer()+' · Round '+(m.round+1)+' / 3',
+    cupBoard()+'<small>One toss each. Earn 100 per star, 100 for landing and up to 100 for accuracy.</small>'+
+    '<button class="subaction" id="quit-cup">Leave this cup</button>',
+    [['Resume','next',()=>dialog.close(),true]]);
+  command(byId('quit-cup'),leaveChallenge);
+}
+function dismissCup(){
+  if(pane==='share')showCupFinal();
+  else if(pane==='cup-final')leaveChallenge();
+  else if(pane==='pass')dialog.close();
+  else if(pane!=='cup-result')dialog.close();
 }
 
 
@@ -2387,12 +3203,16 @@ function modal(kind,heading,subtitle,html,buttons) {
     btn.title=label;btn.setAttribute('aria-label',label);
     command(btn,fn);choices.append(btn);
   }
-  byId('close').hidden=kind==='result';
-  byId('close').style.display=kind==='result'?'none':'';
+  byId('content').scrollTop=0;
+  const locked=['result','cup-result','pass','cup-final'].includes(kind);
+  byId('close').hidden=locked;
+  byId('close').style.display=locked?'none':'';
   if(!dialog.open)dialog.showModal();
   (choices.querySelector('.primary')||byId('close')).focus({preventScroll:true});
 }
 function dismiss(){
+  if(S.cup){dismissCup();return}
+  if(pane==='cup-home'){leaveChallenge();return}
   if(S.mode==='win'&&!S.watch) {
     if(pane==='result')startLevel(S.course.index);
     else showResult();
@@ -2401,33 +3221,54 @@ function dismiss(){
 function showResult(){
   if(S.challenge){challengeResult();return}
   const i=S.course.index,score=count(S.mask),last=i===courses.length-1;
-  const trophy=S.newCrown||(last&&total()===goal());
+  const trophy=S.course.zach?score===3:S.newCrown||(last&&total()===goal());
   const toMap=last||trophy;
-  const title=trophy?(winter()?'Ice crown!':'Golden gobbler!'):last?(winter()?'Snow Day clear!':'Lake complete!'):
+  const title=trophy?(S.course.zach?'Top dog!':island()?'Pearl crown!':winter()?'Ice crown!':'Golden gobbler!'):last?(S.course.zach?'Hot diggity!':island()?'Island clear!':winter()?'Snow Day clear!':'Lake complete!'):
     ['Made it!','Nice splash!','Great plop!','Perfect plop!'][score];
-  const message=trophy?'All '+goal()+' stars! Your turkey earned a crown.':
+  const message=S.course.zach?(score===3?'Three stars for Zach!':scoreText(score)+' · Try the reverse dive for three!'):
+    trophy?'All '+goal()+' stars! Your turkey earned a crown.':
     last?'All '+courses.length+' baths visited! You found '+total()+' of '+goal()+' stars.':
     score+' of 3 stars · '+S.attempts+(S.attempts===1?' toss':' tosses');
   const html='<div class="stars result-stars" aria-label="'+score+' of 3 stars">'+stars(S.mask,true)+'</div><p>'+message+'</p>'+
     (trophy?'':Lake.frozen(S.course,S.b)?'<small>'+S.course.thaw+' to thaw star 3!</small>':
       last?'':'<small>Best here · '+records()[i]+' / 3</small>')+shareAction();
-  modal('result',title,(winter()?'Snow Day ':'Level ')+(i+1)+'  •  '+S.course.name,html,[
+  modal('result',title,S.course.zach?'Bonus course':(world()==='classic'?'Level ':meta().title+' ')+(i+1)+'  •  '+S.course.name,html,[
     ['Retry','restart',()=>startLevel(i)],
     ...(toMap?[]:[['Levels','levels',showMap]]),
-    [toMap?'Levels':'Next level',toMap?'levels':'next',toMap?showMap:()=>startLevel(i+1),true]
+    [S.course.zach?'Worlds':toMap?'Levels':'Next level',toMap?'levels':'next',S.course.zach?showWorlds:toMap?showMap:()=>startLevel(i+1),true]
   ]);
   command(byId('share-shot'),showShare);
 }
-function showMap(snow=winter()) {
+function showWorlds(){
+  if(!seenIsland)seenWorlds();
+  const starsWon=Object.keys(worlds).reduce((sum,id)=>sum+total(records(id)),0);
+  const html='<div class="postcards">'+['island','snow','classic','zach'].map(id=>{
+    const m=worlds[id];
+    return '<button class="postcard '+id+'" data-world="'+id+'" aria-label="Play '+m.title+'">'+
+      '<span class="view"></span><span class="place">'+m.title+'</span>'+
+      '<span class="tally">'+icon('star')+total(records(id))+' / '+m.levels.length*3+'</span>'+
+      (id==='zach'?'<span class="bonus">BONUS</span>':'')+'</button>';
+  }).join('')+'</div>';
+  modal('worlds','Choose a world',starsWon+' / 108 stars',html,[['Splash Cup','cup',()=>route('#cup'),true]]);
+  for(const button of dialog.querySelectorAll('.postcard')){
+    const id=button.dataset.world,img=byId('lake').querySelectorAll('img')[worlds[id].offset];
+    button.querySelector('.view').style.backgroundImage='url("'+(img.currentSrc||img.src)+'")';
+    command(button,()=>switchSeason(id));
+  }
+  dialog.querySelector('[data-world="'+world()+'"]').focus({preventScroll:true});
+}
+function showMap(id=world()) {
+  if(S.cup){showCupMenu();return}
   if(S.watch){endWatch();return}
   if(S.challenge){showChallenge();return}
-  const list=snow?Lake.snow:Lake.courses,scores=records(snow);
-  const chapters=snow?['Sugarpine Springs','Lantern Lake']:['Maple Morning','Sunset Cove','Moonlight Lake'];
+  if(id==='zach'){showWorlds();return}
+  const m=worlds[id],list=m.levels,scores=records(id),chapters=m.chapters;
   const replay=scores.includes(-1)?-1:scores.findIndex(n=>n<3);
-  const focus=replay===-1?Math.min(snow?saved.snowLevel:saved.level,unlocked(scores)):replay;
+  const focus=replay===-1?Math.min(saved[m.levelKey],unlocked(scores)):replay;
   let html='<div class="seasons" role="group" aria-label="Choose a season">'+
-    '<button aria-pressed="'+(!snow)+'" id="fall-tab">'+icon('leaf')+'Classic</button>'+
-    '<button aria-pressed="'+snow+'" id="snow-tab">'+icon('flake')+'Snow Day</button></div>';
+    '<button aria-pressed="'+(id==='classic')+'" id="fall-tab">'+icon('leaf')+'Classic</button>'+
+    '<button aria-pressed="'+(id==='snow')+'" id="snow-tab">'+icon('flake')+'Snow Day</button>'+
+    '<button aria-pressed="'+(id==='island')+'" id="island-tab">'+icon('palm')+'Island</button></div>';
   if(replay!==-1)html+='<p id="replay-hint">Replay level '+(replay+1)+' for more stars!</p>';
   for(let row=0;row<chapters.length;row++){
     html+='<div class="chapter">'+chapters[row]+'</div><div class="row">';
@@ -2444,29 +3285,48 @@ function showMap(snow=winter()) {
     html+='</div>';
   }
   modal('map','Choose a level',total(scores)+' / '+list.length*3+' stars',html,[]);
-  dialog.classList.toggle('snow-map',snow);
-  command(byId('fall-tab'),()=>showMap(false));
-  command(byId('snow-tab'),()=>showMap(true));
+  dialog.classList.toggle('snow-map',id==='snow');
+  dialog.classList.toggle('island-map',id==='island');
+  command(byId('fall-tab'),()=>showMap('classic'));
+  command(byId('snow-tab'),()=>showMap('snow'));
+  command(byId('island-tab'),()=>showMap('island'));
   for(const btn of dialog.querySelectorAll('.tile:not(:disabled)'))command(btn,()=>{
     const i=Number(btn.dataset.level);
-    if(snow===winter())startLevel(i);
-    else switchSeason(snow,i);
+    if(id===world())startLevel(i);
+    else switchSeason(id,i);
   });
   dialog.querySelector('.tile.active')?.focus();
 }
 function showHelp() {
-  const advice=winter()?'Blue rings lift you. Fly into purple to pop out of gold. Bounce on mushrooms. Use every trick to thaw frozen stars.':
+  const advice=island()?'Release. Tap or press Space on green to dive for a star.':
+    winter()?'Blue rings lift you. Fly into purple to pop out of gold. Bounce on mushrooms. Use every trick to thaw frozen stars.':
     'Dodge acorns and stumps. Bounce on mushrooms. The dashed rim shows where a moving tub will be.';
+  const finish=island()?(S.course.zach?'Dive backward onto the hot dog to finish Zach’s Z.':'Bounce on melons. Lead the tub using its dashed rim.'):
+    'Release on green! '+(winter()?'Aim for the dashed rim on moving tubs. ':'Land in the tub to advance. ')+'Get all three stars in one toss for a perfect plop.';
   modal('help','How to play','Flick of the wrist',
-    '<div class="how"><div><b>1</b>Drag anywhere. Pull down for height and left for distance. Your watch shows power.</div>'+
+    '<div class="how"><div><b>1</b>'+(island()?'Pull down for height, left for distance. Watch the dial.':'Drag anywhere. Pull down for height and left for distance. Your watch shows power.')+'</div>'+
     '<div><b>2</b>'+advice+'</div>'+
-    '<div><b>3</b>Release on green! '+(winter()?'Aim for the dashed rim on moving tubs. ':'Land in the tub to advance. ')+'Get all three stars in one toss for a perfect plop.</div></div>'+
+    '<div><b>3</b>'+finish+'</div></div>'+
+    (island()?'<button id="assist" class="subaction"></button>':'')+
     '<div class="keys"><small><kbd>← →</kbd> Distance &nbsp; <kbd>↑ ↓</kbd> Height &nbsp; <kbd>Space</kbd> Launch</small>'+
     '<small><kbd>Shift</kbd> + arrows to fine-tune &nbsp; · &nbsp; Esc to cancel</small>'+
-    '<small>R to retry &nbsp; · &nbsp; H for help &nbsp; · &nbsp; M for sound</small></div>',
+    '<small>'+(S.cup?'':'R to retry &nbsp; · &nbsp; ')+'H for help &nbsp; · &nbsp; M for sound</small></div>',
     [['Got it','next',dismiss,true]]);
+  if(island()){
+    const assist=byId('assist');
+    const refresh=()=>{
+      assist.textContent='Auto dive · '+(saved.autoDive?'On':'Off');
+      assist.setAttribute('aria-pressed',String(saved.autoDive));
+    };
+    refresh();command(assist,()=>{
+      saved.autoDive=!saved.autoDive;refresh();storeSave();
+      if(!S.watch&&['fly','release'].includes(S.mode)&&S.b.diveTick<0){S.diveAt=saved.autoDive?null:-1;byId('dive').dataset.ready=''}
+      if(S.mode==='idle')levelHint();
+    });
+  }
 }
 function retry(){
+  if(S.cup)return;
   if(S.watch){endWatch();return}
   if(S.mode==='win'){startLevel(S.course.index);return}
   if(dialog.open)dialog.close();
@@ -2477,6 +3337,10 @@ function retry(){
 byId('sound').addEventListener('click',()=>{toggleSound();byId('sound').blur()});
 command(byId('reset'),retry);
 command(byId('switch'),badge);
+byId('cup-entry').innerHTML=icon('cup')+'<span>Splash Cup</span>';
+command(byId('cup-entry'),()=>route('#cup'));
+byId('dive').addEventListener('pointerdown',e=>{e.preventDefault();diveNow()});
+byId('dive').addEventListener('click',e=>{if(e.detail===0)diveNow()});
 for(const id of ['levels','sign'])command(byId(id),showMap);
 for(const id of ['help','tip'])command(byId(id),showHelp);
 command(byId('close'),dismiss);
@@ -2506,7 +3370,8 @@ function updatePointer(event){
 }
 canvas.addEventListener('pointerdown',e=>{
   if(e.button!==0||S.pointer||!e.isPrimary||dialog.open)return;
-  if(S.mode==='miss'&&S.age>.16)resetThrow(true);
+  if(S.mode==='fly'&&island()){e.preventDefault();diveNow();return}
+  if(S.mode==='miss'&&S.age>.16&&!S.cup&&!S.watch)resetThrow(true);
   if(S.mode!=='idle')return;
   e.preventDefault();if(document.activeElement instanceof HTMLButtonElement)document.activeElement.blur();
   foley.wake();foley.play('touch');
@@ -2547,6 +3412,9 @@ window.addEventListener('keydown',e=>{
   if(key==='r'&&!e.repeat){retry();return}
   if(key==='l'&&!e.repeat){showMap();return}
   if(key==='h'||key==='?'){showHelp();return}
+  if((code==='Space'||code==='Enter')&&S.mode==='fly'&&!e.repeat&&island()){
+    e.preventDefault();diveNow();return;
+  }
   if(S.mode!=='idle')return;
   if((code==='Space'||code==='Enter')&&!e.repeat){
     e.preventDefault();foley.wake();launch();return;
@@ -2570,7 +3438,7 @@ function resize(){
 }
 function frame(now){
   if(previous&&!dialog.open&&!document.hidden){
-    substep+=Math.min(.1,(now-previous)/1000);
+    substep+=Math.min(.1,(now-previous)/1000)*playRate();
     while(substep>=tick){substep-=tick;update()}
     screenArt.draw();
   }
