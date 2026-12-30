@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#31b7f0">
-<meta name="description" content="Flick, dive and plop a turkey into a hot tub. Play Island Hop, try Zach’s bonus level or pass the phone for a three-round Splash Cup.">
+<meta name="description" content="Flick a turkey into the tub. Earn center medals on 36 courses, dive onto Zach’s hot dog or pass the phone for Splash Cup.">
 <link rel="canonical" href="https://mikereisig-sys.github.io/turkey-plop/">
 <link rel="apple-touch-icon" href="turkey.png">
 <meta name="apple-mobile-web-app-title" content="Turkey Plop!">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Turkey Plop!">
-<meta property="og:description" content="Fly through Island Hop, try Zach’s bonus level or pass the phone for a three-round Splash Cup.">
+<meta property="og:description" content="Aim for center medals on 36 courses, try Zach’s Hot Dog Hop or pass the phone for Splash Cup.">
 <meta property="og:url" content="https://mikereisig-sys.github.io/turkey-plop/">
 <meta property="og:image" content="https://mikereisig-sys.github.io/turkey-plop/preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -194,10 +194,11 @@ button svg{width:1em;height:1em;display:block;fill:currentColor;flex-shrink:0}
   width:max-content;max-width:80%;text-align:center;line-height:1.1;text-wrap:balance;
   filter:drop-shadow(0 3px 2px #152e3d40);
 }
-#tip{display:flex;align-items:center;justify-content:center;gap:.3em;transition:opacity .2s,transform .2s}
+#tip{display:flex;align-items:center;justify-content:center;gap:.3em;transition:opacity .2s;touch-action:none;cursor:grab}
+#tip>*{pointer-events:none}
 #tip small{display:block;font-size:.67em;margin-top:.23em;color:#ffeb94}
 #tip svg{width:1.84em;height:1.62em;animation:tug 2.6s ease-in-out infinite}
-#tip.hide{opacity:0;transform:translateY(.4em);pointer-events:none;transition:none}
+#tip.hide{opacity:0;pointer-events:none;transition:none}
 #tip.text-only svg,#tip.text-only small{display:none}
 #forecast{pointer-events:none}
 #forecast[data-outcome=tub]{color:#dcff80}
@@ -589,6 +590,194 @@ dialog[class^=cup-] .primary{font-size:1.09em;padding:.46em .75em .54em}
   #cup-entry{top:calc(var(--safeT) + var(--round) + 2.05 * var(--u) + 10px);right:var(--margin);width:36px;height:36px;min-height:36px;font-size:14px;padding:0;rotate:0deg}
   #cup-entry span{display:none}
 }
+
+/* The hint remains a tap target while the whole surface accepts drags. */
+#start-gesture{position:absolute;pointer-events:none;left:41%;top:51%;width:clamp(58px,17vw,115px);aspect-ratio:1;filter:drop-shadow(0 2px 1px #5621123d)}
+#start-gesture svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#start-gesture svg+svg{width:79%;height:62%;top:12%;left:30%}
+#tip.offer-assist small{display:block;margin:.38em auto 0;font-size:.8em}
+#tip.offer-assist .keys{display:none}
+#forecast[data-outcome=practice]{color:#fff7b0}
+@media (prefers-reduced-motion:no-preference){
+  #start-gesture svg+svg{animation:show-pull 2.6s ease-in-out infinite}
+  @keyframes show-pull{0%,92%,100%{opacity:0;transform:none}10%,36%{opacity:1;transform:none}70%{opacity:1;transform:translate(-60%,72%)}82%{opacity:0;transform:translate(-60%,72%)}}
+}
+@media(min-aspect-ratio:4/5){#start-gesture{display:none}}
+@media(max-aspect-ratio:4/5){#start-gesture:not([hidden])~#tip>svg{display:none}}
+.options{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.38em;margin-block:.5em}
+.options .subaction{font-size:.88em;margin:0;padding-inline:.78em}
+#short-guide[aria-pressed=true]{color:#24502b;background:#c6fb7b;border-color:#287936;box-shadow:inset 0 -.14em #79cd52,0 .09em #287936}
+#map-worlds{flex:none;min-width:42px;background:#e1fbff;color:#10567f;border-color:#2a7092;box-shadow:inset 0 -.17em #95d8e7}
+#map-worlds svg{display:block;width:1.35em;height:1.35em;filter:none}
+.tile{position:relative}
+.tile .pin{position:absolute;top:-.43em;right:-.32em;rotate:10deg;filter:drop-shadow(0 .055em 0 #8e441e)}
+.pin svg{width:1.24em;height:1.42em}
+.worlds #choices{gap:.5em}
+.postcard-hero{position:absolute;top:0;left:0;width:100%;height:65%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 .1em .07em #3a150f60)}
+.postcard .place,.postcard .tally{position:relative}
+.postcard .bonus{background:#dc3439;border:.15em solid #802733;border-radius:.6em;padding:.16em .32em .21em}
+.postcard.zach .postcard-hero{height:59%;top:1%}
+@media (max-aspect-ratio:4/5){.postcard-hero{top:6%;height:61%}.postcard.zach .postcard-hero{height:57%;top:6%}}
+@media (max-height:530px) and (orientation:landscape){.postcard-hero{height:62%}.postcard.zach .postcard-hero{height:54%}}
+.worlds #choices .primary{font-size:1.07em;padding-inline:.7em}
+.worlds #choices .secondary{background:linear-gradient(#5ee3ff,#2a9af3 58%,#1569dd);box-shadow:inset 0 .12em #d9ffff,inset 0 -.16em #175ba3,0 .1em #442518,0 .22em #7e493333;-webkit-text-stroke-color:#0f4170;text-shadow:0 .1em #0f4170}
+.worlds .secondary svg{width:1.2em;height:1.35em;filter:none}
+
+/* A results ribbon plots the actual point of contact on the rim. */
+.accuracy{
+  display:flex;align-items:center;width:93%;margin:.52em auto .32em;gap:.56em;padding:.36em .66em .42em;
+  font-size:.9em;min-height:44px;line-height:1.1;border:.15em solid #3b5374;border-radius:1em;
+  color:#164169;background:linear-gradient(#fff,#dff8ff);box-shadow:inset 0 -.15em #acdcef,0 .09em #2c4662
+}
+.accuracy.won{background:linear-gradient(#ffffd6,#ffdb66);color:#693213;border-color:#85441b;box-shadow:inset 0 .12em #fffefc,inset 0 -.18em #ffb535,0 .09em #874712}
+.accuracy>svg:first-child{width:2.5em;height:2.82em;rotate:-9deg;filter:drop-shadow(0 .07em #64301b55)}
+.accuracy>svg:last-child{width:.74em;height:.74em}
+.accuracy-data{flex:1;display:block;min-width:0}
+.accuracy-top{display:flex;gap:.25em;justify-content:space-between;align-items:center;white-space:nowrap}
+.accuracy-track{display:block;height:.49em;margin:.39em .15em .32em;position:relative;border-radius:1em;background:linear-gradient(90deg,#318cad 45%,#96f34d 45%,#96f34d 55%,#318cad 55%);box-shadow:0 0 0 .09em #173b51,inset 0 .12em #20548744}
+.accuracy-track .pointer{position:absolute;top:50%;translate:-50% -50%;width:.78em;height:.78em;border-radius:50%;border:.125em solid #fff9de;background:#fa4255;box-shadow:0 0 0 .115em #682123}
+.aim-gauge{position:absolute;display:flex;align-items:center;left:50%;bottom:calc(100% + .42em);translate:-50%;gap:.7em;
+  background:#112f4dee;box-shadow:0 .14em #11263ae6,inset 0 .07em #ffffff85;
+  border:.12em solid #fffbd8;padding:.27em .72em .34em;border-radius:1.4em;
+  color:#fff9da;font-size:.69em;white-space:nowrap;text-shadow:none;-webkit-text-stroke:0}
+.aim-gauge::after{content:'Center ' attr(data-points);min-width:4.6em;text-align:left}
+.aim-gauge .accuracy-track{width:7em;background:linear-gradient(90deg,#7fc7ee 45%,#92ff41 45%,#92ff41 55%,#7fc7ee 55%)}
+.aim-gauge.centered{background:#155932f5;border-color:#d6ff73;color:#d6ff73}
+@media(max-height:530px) and (orientation:landscape){
+  .aim-gauge{position:relative;display:inline-flex;vertical-align:middle;left:auto;translate:none;bottom:auto;margin-left:.8em;font-size:.73em}
+  .aim-gauge .accuracy-track{width:4.7em}
+}
+.accuracy-caption{display:block;font-size:.9em;line-height:1.22}
+@media(prefers-reduced-motion:no-preference){
+  .accuracy.fresh>svg:first-child{animation:medal-pop .6s .4s backwards}
+  @keyframes medal-pop{0%{transform:scale(.3) rotate(-28deg)}45%{transform:scale(1.32) rotate(13deg)}75%{transform:scale(.9) rotate(-3deg)}}
+}
+#content:has(.accuracy) .result-stars{font-size:3.95em}
+.result:has(.accuracy) #choices{margin-top:.78em}
+.medals .card{width:min(26.5em,89vw);padding:1em 1.2em 1.26em}
+.medals #heading{margin:.1em 0 .2em}
+.medals .medal-rule{font-size:.93em}
+.book-tabs{display:flex;gap:.35em;margin:.58em 0}
+.book-tabs button{flex:1;min-height:42px;font-size:.95em;background:#fffbdf;border:.13em solid #99602f;color:#683014;border-radius:1.6em;box-shadow:inset 0 -.15em #ffe197}
+.book-tabs [aria-pressed=true]{background:linear-gradient(#28bbf2,#177fd0);color:#fffbe3;box-shadow:inset 0 .12em #98eaff,inset 0 -.19em #125699,0 .08em #174d77;border-color:#123751;paint-order:stroke fill;-webkit-text-stroke:.12em #184c72;text-shadow:0 .08em #184c72}
+.book-title{display:flex;justify-content:space-between;margin:.6em .1em .38em;font-size:1em;line-height:1.15}
+.medal-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.43em}
+.medal-grid.solo{display:flex;justify-content:center}
+.medal-grid.solo button{min-width:6em}
+.medal-tile{
+  position:relative;display:grid;place-items:center;align-content:center;gap:.14em;padding:.26em .1em .3em;min-height:44px;
+  font-size:1em;color:#164169;background:linear-gradient(#faffff,#c5eeff);border:.13em solid #2c557a;border-radius:.72em;
+  box-shadow:inset 0 .12em #fff,inset 0 -.15em #8ccce2,0 .07em #2c557a
+}
+.medal-tile>svg{height:1.98em;width:1.9em;margin-left:.48em}
+.medal-tile span:first-child{position:absolute;top:.24em;left:.33em;font-size:.77em}
+.medal-tile span:last-child{font-size:.78em;line-height:1}
+.medal-tile.earned{color:#653010;background:linear-gradient(#fff7ab,#ffbf2f);border-color:#79380d;box-shadow:inset 0 .13em #fffdd7,inset 0 -.2em #f39127,0 .08em #8e4a1d}
+.medal-tile:disabled{color:#926137;background:#ebcd94;border-color:#bf9057;box-shadow:inset 0 .13em #d6ae76}
+.medal-tile:disabled>svg{height:1.3em}
+.medal-tile:disabled>svg path:last-child{stroke:#f2d090}
+@media(max-width:480px){
+  .medals .card{padding-inline:.75em}
+  .medal-grid{gap:.32em}
+  .medal-tile>svg{width:1.66em;height:1.77em;margin-left:.57em}
+  .accuracy{width:100%;padding-inline:.48em;gap:.38em;font-size:.96em}
+  .worlds #choices .primary{padding-inline:.55em}
+  .seasons button{font-size:.89em}
+  #map-worlds{min-width:38px}
+  .result #choices .primary{font-size:1.16em}
+}
+@media(max-height:530px) and (orientation:landscape){
+  .medals .card{width:min(39em,89vw);padding:.68em 1em .96em}
+  .medals #heading{font-size:1.76em}
+  .medals #choices{margin-top:.62em}
+  .medals .primary{font-size:1.06em}
+  .book-tabs{margin:.35em 0}
+  .book-tabs button{min-height:34px}
+  .medal-grid{gap:.35em;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .medals #content small{display:none}
+  .medal-tile{min-width:0;min-height:38px;grid-template-columns:1fr 1.35fr;align-items:center;padding:.22em}
+  .medal-tile>svg{height:1.72em;width:1.44em;margin:0}
+  .medal-tile span:first-child{position:static;grid-row:1/3;font-size:1.15em}
+  .medal-tile span:last-child{font-size:.74em;white-space:nowrap}
+  .options{margin-block:.25em}
+  .options .subaction,.options #assist{margin:0;min-height:34px}
+  .island dialog.help .options{grid-column:1/-1}
+  .result:has(.accuracy) .card{width:min(33em,88vw);padding:.67em 1em .85em}
+  .result:has(.accuracy) #content{display:grid;grid-template-columns:1fr 1.17fr;align-items:center;gap:.18em .66em}
+  .result #content:has(.accuracy) .result-stars{grid-column:1;grid-row:1;font-size:3.55em}
+  .result #content:has(.accuracy) p,.result #content:has(.accuracy) small{grid-column:1;margin:.05em 0}
+  .result #content .accuracy{grid-column:2;grid-row:1/3;width:100%;margin:.2em 0}
+  .result #content:has(.accuracy) .subaction{grid-column:2;grid-row:3;margin-top:.14em;font-size:.9em}
+}
+@media(max-height:365px) and (orientation:landscape){
+  .medals .card{width:min(42em,90vw);padding:.55em 1em .82em}
+  .medals #eyebrow{font-size:.8em}
+  .medals #content{display:grid;grid-template-columns:8.2em 1fr;column-gap:.62em;align-items:center}
+  .medals .book-tabs{display:grid;grid-template-columns:1fr 1fr;grid-column:1;grid-row:2;gap:.23em}
+  .medals .medal-rule{grid-column:1;grid-row:1;font-size:.87em}
+  .book-title{grid-column:2;grid-row:1;margin:.18em 0}
+  .medal-grid{grid-column:2;grid-row:2}
+  .medals #content small{display:none}
+  .medals #choices{margin-top:.4em}
+  .medals #choices .primary{min-height:36px}
+  .medals #content{grid-template-columns:8.1em minmax(0,1fr)}
+  .medal-tile{grid-template-columns:34% 66%;gap:0;padding:.16em .05em}
+  .medal-tile span:first-child{font-size:.95em}
+  .medal-tile span:last-child{font-size:.72em}
+  .book-title{align-self:end}
+  dialog.help:has(.options) .card{width:min(44em,91vw);padding:.63em .9em .87em}
+  dialog.help:has(.options) #heading{font-size:1.8em;margin:.06em 0 .12em}
+  dialog.help:has(.options) #content{display:grid;grid-template-columns:minmax(0,1fr) minmax(9em,14em);grid-template-rows:auto auto;column-gap:.65em;align-items:center}
+  dialog.help:has(.options) #content .how{grid-row:1/3;grid-column:1;margin:.14em .1em!important;gap:.36em;font-size:.92em}
+  dialog.help:has(.options) #content .options{grid-row:1;grid-column:2;margin:0;gap:.33em}
+  dialog.help:has(.options) #short-help{grid-column:2;grid-row:2;margin-top:.2em}
+  dialog.help:has(.options) .keys{grid-column:1/-1}
+  dialog.help:has(.options) .keys small{display:inline-block;margin:.35em .35em .04em;line-height:1.38}
+  dialog.help:has(.options) #choices{margin-top:.38em}
+  dialog.help:has(.options) .primary{font-size:1.07em;min-height:36px}
+  .postcard.zach .postcard-hero{height:49%;top:1%}
+  .postcard.zach .bonus{left:.18em;font-size:.62em}
+}
+@media(max-height:399px) and (min-height:366px) and (orientation:landscape){
+  .medals #choices{margin-top:.52em}
+  .medals .card{padding-block:.48em .74em}
+  .medals #choices .primary{min-height:38px}
+  .medal-tile{padding:.18em}
+}
+@media(max-height:285px) and (orientation:landscape){
+  .medals .card{padding-block:.38em .63em}
+  .medals #eyebrow{position:absolute;top:1.02em;left:1em}
+  .medals #heading{font-size:1.52em;margin:.1em 0 .22em}
+  .medals #content{grid-template-columns:10.4em minmax(0,1fr)}
+  .medal-grid{gap:.26em}
+  .medal-tile{min-height:33px;height:33px;padding-block:.05em;gap:0}
+  .medals .medal-rule{font-size:.85em;margin:0!important}
+  .medals .book-title{font-size:.91em}
+  .medals .book-tabs{margin:.1em 0}
+  .medal-tile>svg{height:1.25em}
+  .result #content:has(.accuracy) .result-stars{font-size:2.7em}
+  #content .accuracy{font-size:.84em}
+  .result:has(.accuracy) .card{width:min(36em,89vw);padding-block:.4em .62em}
+  .result:has(.accuracy) #choices{margin-top:.54em}
+  .result:has(.accuracy) #heading{font-size:1.69em;margin-block:.01em .12em}
+  .result #content:has(.accuracy) .subaction{min-height:31px}
+  .result #content:has(.accuracy) .result-stars{margin-block:.14em .07em}
+  .postcard.zach .postcard-hero{height:48%;left:10%;width:90%}
+  .postcard.zach .place{font-size:.9em}
+  .postcard.zach .bonus{font-size:.58em}
+  .postcard .tally{font-size:.81em}
+  dialog.help:has(.options) .card{width:min(48em,92vw);padding:.42em .77em .7em}
+  dialog.help:has(.options) #content{grid-template-columns:1.26fr 1fr;column-gap:.48em}
+  dialog.help:has(.options) #content .how{font-size:.89em;gap:.22em}
+  dialog.help:has(.options) .options .subaction{font-size:.82em;padding-inline:.52em;min-height:33px}
+  dialog.help:has(.options) .keys{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.12em .42em}
+  html:not(.keyboard) dialog.help:has(.options) .keys{display:none}
+  dialog.help:has(.options) .keys small{font-size:.74em;margin:.15em 0 .04em}
+  dialog.help:has(.options) .keys small:last-child{display:none}
+  dialog.help:has(.options) #heading{margin-top:0;font-size:1.65em}
+  dialog.help:has(.options) #choices{margin-top:.26em}
+}
+
 </style>
 </head>
 <body>
@@ -616,6 +805,38 @@ dialog[class^=cup-] .primary{font-size:1.09em;padding:.46em .75em .54em}
     <symbol id="i-palm" viewBox="0 0 40 40"><path d="M19 16Q22 26 15 35Q9 35 4 39H36Q31 35 24 35Q26 25 21 16Q26 15 32 24Q33 16 26 14Q33 13 39 18Q38 7 25 10Q26 6 33 3Q24 -1 20 8Q15 -2 6 4Q14 6 15 10Q3 5 0 19Q9 13 14 14Q5 16 8 26Q12 19 19 16Z"/></symbol>
     <symbol id="i-cup" viewBox="0 0 40 40"><path d="M9 4H31Q32 23 23 26V31H30Q32 31 32 37H8Q8 31 11 31H17V26Q8 23 9 4Z"/><path d="M10 8H3Q3 21 14 21M30 8H37Q37 21 26 21" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M20 8L22 12L27 13L23 16L24 21L20 18L16 21L17 16L13 13L18 12Z" fill="#fff2b5"/></symbol>
     <symbol id="i-bolt" viewBox="0 0 40 40"><path d="M13 2H35L20 16H35L7 39L15 22H4Z"/></symbol>
+    <linearGradient id="medalGold" x1=".1" x2=".8" y1="0" y2="1">
+      <stop stop-color="#fffabe"/><stop offset=".28" stop-color="#ffed62"/><stop offset=".65" stop-color="#ffae14"/><stop offset="1" stop-color="#ec6513"/>
+    </linearGradient>
+    <symbol id="i-worlds" viewBox="0 0 40 40">
+      <g fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round">
+        <circle cx="20" cy="20" r="16.9"/><ellipse cx="20" cy="20" rx="7.4" ry="16.9"/>
+        <path d="M4.5 14.7Q20 18 35.5 14.7M4.5 25.3Q20 22 35.5 25.3"/>
+      </g>
+    </symbol>
+    <symbol id="i-target" viewBox="0 0 64 64">
+      <circle cx="32" cy="34" r="27.5" fill="#87341e" stroke="#56201d" stroke-width="3"/>
+      <circle cx="32" cy="31" r="27.5" fill="#ff5542" stroke="#56201d" stroke-width="3"/>
+      <circle cx="32" cy="31" r="21" fill="#fffadd"/>
+      <circle cx="32" cy="31" r="14.8" fill="#e93636"/>
+      <circle cx="32" cy="31" r="9.5" fill="#fffadd"/>
+      <circle cx="32" cy="31" r="5" fill="#d42a2f"/>
+      <path d="M9 26Q14 7 33 7" fill="none" stroke="#ffa887" stroke-width="3.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-medal" viewBox="0 0 64 72">
+      <g stroke="#632712" stroke-linejoin="round" stroke-width="3">
+        <path d="M18 34L6 65L20 62L26 70L35 44L42 69L49 60L60 62L47 33Z" fill="#ee3949"/>
+        <path d="M15 57L21 45M50 55L45 44" stroke="#ff9270" stroke-width="4" stroke-linecap="round"/>
+        <path d="M32 3L39 6L47 6L52 12L59 16L59 23L62 31L59 38L58 45L51 49L46 55L39 55L32 59L25 55L17 55L12 49L5 45L5 38L2 31L5 23L6 16L13 12L17 6L25 6Z" fill="#d56812"/>
+        <circle cx="32" cy="28.8" r="26" fill="url(#medalGold)" stroke-width="2.5"/>
+        <circle cx="32" cy="29" r="19" fill="#fff0b0" stroke="#c6720b" stroke-width="2"/>
+        <path d="M11 23Q14 11 27 7" fill="none" stroke="#fffde0" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <circle cx="32" cy="29" r="16" fill="#f24533"/>
+      <circle cx="32" cy="29" r="11.6" fill="#fff8d8"/>
+      <circle cx="32" cy="29" r="7.1" fill="#e22d22"/>
+      <path d="M32 1Q33 9 40 10Q33 11 32 18Q31 11 24 10Q31 9 32 1Z" fill="#fffef3"/>
+    </symbol>
     <symbol id="i-gesture" viewBox="0 0 76 58">
       <g stroke="#45231d" stroke-linecap="round" stroke-linejoin="round">
         <path d="M30 30L13 44M12 30L10 47L28 48" fill="none" stroke-width="13"/>
@@ -640,6 +861,13 @@ dialog[class^=cup-] .primary{font-size:1.09em;padding:.46em .75em .54em}
     <picture><source media="(max-aspect-ratio: 4/5)" srcset="tall-boardwalk.webp"><img src="boardwalk.webp" alt=""></picture>
   </div>
   <canvas id="playfield" tabindex="0" role="application" aria-roledescription="game" aria-label="Turkey launch area. Drag down and left anywhere, then release to land in the tub. Arrow keys aim, Shift fine-tunes, Space launches. H opens instructions."></canvas>
+  <div id="start-gesture" aria-hidden="true" hidden>
+    <svg viewBox="0 0 72 72"><path d="M56 16L13 59" stroke="#563327" stroke-width="5" opacity=".45" stroke-linecap="round" stroke-dasharray="1 10"/>
+      <path d="M56 16L13 59" stroke="#fff8d3" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 10"/>
+      <circle cx="56" cy="16" r="10" fill="#fff8d377" stroke="#fff9d9" stroke-width="2.5"/>
+    </svg>
+    <svg viewBox="0 0 76 58"><use href="#i-gesture"/></svg>
+  </div>
   <button id="sign" aria-label="Level 1, open level select" title="Choose a level (L)">
     <svg id="timber" viewBox="0 0 218 126" aria-hidden="true">
       <g stroke="#502317" stroke-width="4" stroke-linejoin="round">
@@ -2241,6 +2469,32 @@ function lakeEffects(D,forest,S) {
 }
 
 
+// The picker uses each world's playable bird, hat and signature trick.
+// Keep small, static paintings so reopening the menu never adds a render loop.
+const worldArt=new Map();
+function drawPostcard(canvas,id,crown){
+  const key=id+Number(crown);
+  if(!worldArt.has(key)){
+    const tile=document.createElement('canvas');
+    tile.width=canvas.width;tile.height=canvas.height;
+    const g=tile.getContext('2d'),D=studio(g);
+    g.lineCap=g.lineJoin='round';
+    const island=id==='island',winter=id==='snow',zach=id==='zach';
+    D.glow(238,156,215,'#fffec2cf');
+    D.push(234,zach&&crown?197:winter||island||zach||crown?185:159,1.04,-.12);
+    turkeyPuppet(D)(.41,{idle:0,fly:.55,king:crown,winter,island,zach});
+    D.pop();
+    D.push(396,166,1,-.12);
+    if(zach){D.push(4,0,1.4);tropics(D).snack(.6,true);D.pop()}
+    else if(island){D.push(2,-5,.82,-.19);tropics(D).ring(.6,false,false);D.pop()}
+    else if(winter){D.push(4,0,1.12);winterLake(D).frozenStar(.41);D.pop()}
+    else{D.push(3,-4,.76,.18);forest(D).spring(.25,0);D.pop()}
+    D.pop();
+    D.twinkle(116,86,12,'#fffce1',.1);D.twinkle(425,68,10,'#fffce1',-.16);
+    worldArt.set(key,tile);
+  }
+  canvas.getContext('2d').drawImage(worldArt.get(key),0,0);
+}
 function gameRenderer(canvas,S,previewShot) {
   const g=canvas.getContext('2d');
   const D=studio(g),bird=turkeyPuppet(D),hand=wristPuppet(D),bath=springBath(D),plants=forest(D),fx=lakeEffects(D,plants,S);
@@ -2320,12 +2574,12 @@ function gameRenderer(canvas,S,previewShot) {
         next+=stepSize*u;
         push(qx,qy);alpha((dim?.46:.99)*(showAll?1:clamp((299-distance/u)/138,0,1)));
         dot(0,1.7*u,r+1.2*u,'#364b6d58');
-        dot(0,0,r,pastHit?'#ff754b':S.course.zach?'#ffe225':afterDive?'#ccff74':aim&&trace.end.outcome==='tub'?'#fff7af':'#fffff6');
+        dot(0,0,r,pastHit?'#ff754b':S.course.zach?'#ffe225':afterDive?'#ccff74':aim&&showAll&&trace.end.outcome==='tub'?'#fff7af':'#fffff6');
         pop();
       }
       px=x;py=y;
     }
-    if(!aim)return;
+    if(!aim||!showAll)return;
     if(hitPoint) {
       push(hitPoint.x,hitPoint.y,u);
       dot(0,0,16,'#f2381b','#681b11',3);
@@ -2337,13 +2591,16 @@ function gameRenderer(canvas,S,previewShot) {
       // splash. Its position already includes the windup and any bounces.
       const rx=S.course.radius*sx,ry=22*u;
       push(X(end.crossing.x),Y(end.crossing.y));
-      if(end.outcome==='tub')ellipse(0,0,rx,ry,'#67ffbd50','#f2ffb9',Math.max(1.7,3*u));
-      else {
-        const d=Math.max(.55,u);
-        g.setLineDash([10*d,8*d]);
-        ellipse(0,0,rx,ry,'#54dfef39','#153453a6',5.5*d);
-        ellipse(0,0,rx,ry,null,'#edfffc',2.8*d);
-      }
+      const d=Math.max(.65,u),hit=end.outcome==='tub';
+      if(!hit)g.setLineDash([10*d,9*d]);
+      ellipse(0,0,rx,ry,hit?'#6affb866':'#54dfef55',hit?'#135d42':'#153453ed',7*d);
+      ellipse(0,0,rx,ry,null,hit?'#d9ff68':'#f1fffe',3.9*d);
+      g.setLineDash([]);
+      // A high-contrast notch marks the center even on a very small phone.
+      push(0,0,d);
+      line('M-7 -8L0 0L7 -8',hit?'#135d42':'#153453',7);
+      line('M-7 -8L0 0L7 -8',hit?'#edffb0':'white',3.4);
+      pop();
       pop();
     }
     if(end.outcome==='tub') {
@@ -2476,12 +2733,13 @@ function gameRenderer(canvas,S,previewShot) {
       line(stripe,'#ffbb06',10*u);
       g.translate(0,-2*u);line(stripe,'#fff458',4*u);pop();
     }
-    ground(t,c,preview);
+    const short=!!preview&&shortGuide();
+    ground(t,c,short?null:preview);
     drawTub(t);
     if(preview){
-      trajectory(t,preview,(!S.cup&&c.index===0)||S.showPrevious||S.aiming,S.aiming);
+      trajectory(t,preview,!short&&((!S.cup&&c.index===0)||S.showPrevious||S.aiming),S.aiming);
     }
-    pickups(t,c,preview);
+    pickups(t,c,short?null:preview);
     launcher(t);flight(t);
     for(const f of S.effects){
       push(X(f.x),Y(f.y),u);fx.effect(f,S.t);pop();
@@ -2514,7 +2772,7 @@ function readSave(){
   const scores=(list,n)=>Array.from({length:n},(_,i)=>good(list?.[i])?list[i]:-1);
   const stage=(v,n)=>Number.isInteger(v)?clamp(v,0,n-1):0;
   const save={season:typeof raw.season==='string'&&Object.hasOwn(worlds,raw.season)?raw.season:'classic',
-    sound:raw.sound!==false,autoDive:raw.autoDive===true};
+    sound:raw.sound!==false,autoDive:raw.autoDive===true,shortGuide:raw.shortGuide===true};
   for(const {levelKey,scoreKey,levels} of Object.values(worlds)){
     save[scoreKey]=scores(raw[scoreKey],levels.length);
     save[levelKey]=stage(raw[levelKey],levels.length);
@@ -2589,12 +2847,27 @@ function gateHint(b){
   const gate=kind==='warp'?'portal':'ring';
   return 'Aim '+(b.gateMiss.offset>0?'higher':'lower')+' at the '+gate;
 }
+// Test the bird's crossing point against the full range of the moving rim.
+// A player should only wait when the very same throw can eventually land.
+function waitForRim(c,b){
+  if(!c.move||!b.crossing||b.blocked||b.outcome==='tub'||b.offset===null)return '';
+  const x=b.crossing.x+b.offset;
+  if(Math.abs(x-c.x)>c.move+c.radius)return '';
+  return b.offset<0?'left':'right';
+}
+function missedDive(b){
+  if(!b.passedRing||b.diveTick>=0)return '';
+  if(S.divePress==='early')return 'Too early! Tap when it turns green.';
+  if(S.divePress==='late')return 'Too late! Tap sooner on green.';
+  return 'No tap! Tap on green to dive.';
+}
 function diveHint(c,b){
-  if(b.passedRing&&b.diveTick<0)return 'Tap when the ring turns green!';
+  if(b.passedRing&&b.diveTick<0)return missedDive(b);
   if(b.blocked)return b.obstacle==='stump'?'Aim over the sandcastle!':'Duck below the pufferfish!';
+  const drift=waitForRim(c,b);
+  if(drift)return (b===S.b&&b.diveTick>=0?'Good dive! Wait for the tub to drift ':'Wait for the tub to drift ')+drift+'.';
   if(b.diveTick>=0){
     if(b.capMiss)return b.capMiss.offset<0?'Dive a little later!':'Dive a little earlier!';
-    if(c.move&&b.offset!==null)return b.offset<0?'Wait for the tub to drift left.':'Wait for the tub to drift right.';
     return b.offset<0?'Dive a little later!':'Dive a little earlier!';
   }
   if(b.capMiss&&b.capMiss.index<c.before.length)return b.capMiss.offset<0?'Pull farther left for the melon.':'Use less distance for the melon.';
@@ -2606,11 +2879,21 @@ function previewShot(){
   if(!preview||c!==preview.c||v!==preview.v||(c.move&&now!==preview.now)){
     preview={c,v,now,trace:Lake.trace(c,v,Lake.launchTime(S.frame))};
   }
-  if(S.aiming){
+  if(S.aiming&&shortGuide()){
+    const label='Short guide · Trust your aim!';
+    if(forecast.dataset.outcome!=='practice'){
+      forecast.textContent=label;forecast.dataset.outcome='practice';
+      delete forecast.dataset.thaw;
+      forecast.hidden=false;
+    }
+    say(label+(S.keyAim?' Distance '+Math.round((v.vx-200)/7.62)+' percent, height '+Math.round((-v.vy-240)/6.18)+' percent.':''),true);
+  }else if(S.aiming){
     const b=preview.trace.end,kind=landing(b);
     const thaw=kind==='tub'&&Lake.frozen(c,b)?c.thaw+' to thaw star 3!':'';
-    const label=c.island&&kind==='tub'&&b.diveTick>=0?'Dive for '+count(b.mask)+' of 3 stars!':
+    const drift=waitForRim(c,b);
+    const label=c.island&&kind==='tub'&&b.diveTick>=0?(autoDive()?'Auto dive · ':'Dive for ')+count(b.mask)+' of 3 stars!':
       kind==='tub'?'In the tub · '+count(b.mask)+' of 3 stars':
+      drift?'Wait for the tub to drift '+drift+'.':
       c.island?diveHint(c,b):
       b.gateMiss?gateHint(b):
       c.winter&&kind==='stump'?'Ice ahead':c.winter&&kind==='acorn'?'Crystal ahead':
@@ -2623,9 +2906,13 @@ function previewShot(){
       else delete forecast.dataset.thaw;
       forecast.hidden=false;
     }
+    if(!S.cup&&!S.challenge&&records()[c.index]===3&&b.mask===7&&kind==='tub'){
+      showAlignment(c,b);
+    }else if(forecast.firstElementChild)forecast.firstElementChild.remove();
     const adjustment=S.keyAim?' Distance '+Math.round((v.vx-200)/7.62)+' percent, height '+
       Math.round((-v.vy-240)/6.18)+' percent.':'';
-    say(label+'.'+(thaw?' '+thaw:'')+adjustment,true);
+    const accuracy=forecast.firstElementChild?.dataset.quality;
+    say(label+'.'+(thaw?' '+thaw:'')+(accuracy?' '+accuracy+'.':'')+adjustment,true);
   }
   return preview.trace;
 }
@@ -2638,17 +2925,25 @@ function setScore(mask) {
 }
 function hint(text,gesture=false) {
   byId('hint').textContent=text;
-  byId('subhint').textContent=island()?(saved.autoDive?'Drag to aim · Auto dive on':S.course.zach?'Drag to aim · Tap on green!':'Release, then tap on green!'):'Release to launch';
-  byId('tip').querySelector('.keys').textContent=island()?' · Space to launch and dive':' · Or use arrows + Space';
+  byId('subhint').textContent=island()?(autoDive()?'Drag to aim · Auto dive on':S.course.zach?'Drag to aim · Tap on green!':'Release, then tap on green!'):'Release to launch';
+  byId('tip').querySelector('.keys').textContent=island()?(autoDive()?' · Space to launch':' · Space to launch and dive'):' · Or use arrows + Space';
+  tip.classList.remove('offer-assist');
+  tip.setAttribute('aria-label','How to play');
   tip.classList.toggle('text-only',!gesture);
   return text+(gesture?' '+byId('subhint').textContent:'');
 }
 function levelHint() {
   const c=S.course;
-  if(S.cup)return hint(c.island?(saved.autoDive?'Aim for the ring · Auto dive':'Tap on green to dive!'):c.name+' · One toss!');
+  if(S.cup)return hint(c.island?(autoDive()?'Aim for the ring · Auto dive':'Tap on green to dive!'):c.name+' · One toss!');
   if(S.challenge)return hint((S.challenge.score?'Match '+S.challenge.score+(S.challenge.score===1?' star':' stars'):'Land in the tub')+' · '+c.name);
+  if(shortGuide())return hint('Short guide · Full path after a miss');
+  if(records()[c.index]===3){
+    const best=centerBests[world()][c.index];
+    return hint(best<0?'3 stars + '+medalGoal+' center points for a medal!':
+      best>=medalGoal?'Center best · '+best+' / 100':'Medal at '+medalGoal+' · Best '+best+' / 100');
+  }
   if(c.zach)return hint('Zach’s Hot Dog Hop!',true);
-  if(c.island)return hint(c.index===0?'Drag down & left to aim!':c.hint,c.index===0);
+  if(c.island)return hint(c.index===0?'Drag down & left to aim!':autoDive()?'Auto dive · Aim through the ring!':c.hint,c.index===0);
   if(c.winter)return hint(c.index===0?'Drag down & left to hit the ring!':c.hint,c.index===0);
   if(c.index===0)return hint('Drag down & left anywhere!',true);
   return hint([
@@ -2671,10 +2966,8 @@ function missHint(b) {
   }
   const short=kind==='short';
   if(short&&b.capMiss)return capHint(b)+(b.capMiss.offset<0?'! Add distance.':'! Less distance.');
-  // Only suggest waiting if this exact throw can reach the moving opening.
-  if(c.move&&b.crossing&&Math.abs(b.crossing.x+b.offset-c.x)<=c.move+c.radius){
-    return short?'Short! Let the rim drift left.':'Too far! Let the rim drift right.';
-  }
+  const drift=waitForRim(c,b);
+  if(drift)return 'Keep your aim. Wait for the tub to drift '+drift+'.';
   if(short&&c.wind<0)return 'Short in the headwind! Add distance.';
   if(!short&&c.wind>0)return 'Too far in the tailwind! Ease up.';
   return short?'Too short! Add distance.':'Too far! Use less distance.';
@@ -2685,6 +2978,8 @@ function state(mode) {
   tip.classList.toggle('hide',mode!=='idle'||S.keyAim);
   tip.disabled=mode!=='idle'||S.keyAim;
   tip.setAttribute('aria-hidden',String(tip.disabled));
+  byId('start-gesture').hidden=tip.disabled||S.cup||S.challenge||S.attempts>0||
+    S.course.index!==0||records()[0]>=0||S.course.zach;
   if(!S.aiming)clearForecast();
   if(mode!=='fly')byId('dive').hidden=true;
 }
@@ -2695,15 +2990,29 @@ function dropPointer(){
 }
 function resetThrow(retry=false) {
   const advice=retry?missHint(S.b):null;
+  const offer=retry&&island()&&missedDive(S.b)&&!autoDive();
   dropPointer();
   Object.assign(S,{keyAim:false,beforeAim:null,b:null,trail:[],holdTarget:null,padTimes:[],gateTimes:[],bumpTime:-2,bent:0,gauge:0,diveAt:-1});
   setScore(0);state('idle');
   S.showPrevious=retry;
+  updateCanvasLabel();
   if(!retry){S.effects=[];return levelHint()}
-  say('Splash! Try again. '+hint(advice));
+  hint(advice);
+  if(offer){
+    tip.classList.add('offer-assist');
+    byId('subhint').textContent='Try Auto dive in Help';
+    tip.setAttribute('aria-label','How to play and turn on Auto dive');
+  }
+  say('Splash! Try again. '+advice+(offer?' Try Auto dive in Help.':''));
 }
 function defaultVelocity(){
   return S.course.index===0&&!S.cup?{...S.course.solution}:island()?{vx:643,vy:-673}:winter()?{vx:436,vy:-574}:{vx:601,vy:-640};
+}
+function updateCanvasLabel(){
+  const dive=!island()?'':autoDive()?'Auto dive is on. Release without a second tap. ':
+    'Tap or press Space when the ring turns green to dive. ';
+  canvas.setAttribute('aria-label','Turkey launch area. Drag down and left, then release. Arrow keys aim, Shift fine-tunes, Space launches. '+
+    dive+(shortGuide()?'Short guide is on. ':'')+'H opens instructions.');
 }
 function startLevel(i) {
   if(dialog.open)dialog.close();
@@ -2715,7 +3024,7 @@ function startLevel(i) {
     saved[meta().levelKey]=i;storeSave();
   }
   S.course=courses[i];S.frame=0;S.now=0;S.attempts=0;S.watch=null;
-  S.perfect=total()===goal()&&!S.challenge&&!S.cup;S.newCrown=false;
+  S.perfect=total()===goal()&&!S.challenge&&!S.cup;S.newCrown=false;S.accuracy=null;
   S.v=defaultVelocity();
   document.body.classList.toggle('winter',winter());
   document.body.classList.toggle('island',island());
@@ -2724,8 +3033,6 @@ function startLevel(i) {
   document.body.classList.toggle('duel',!!S.challenge);
   byId('lake').querySelectorAll('img').forEach((img,ix)=>img.classList.toggle('show',ix===meta().offset+Math.floor(i/5)));
   byId('level-name').textContent=S.cup?'CUP '+(S.cup.round+1)+'/3':S.course.zach?'ZACH':meta().sign+' '+(i+1);
-  canvas.setAttribute('aria-label','Turkey launch area. Drag down and left, then release. Arrow keys aim, Shift fine-tunes, Space launches. '+
-    (island()?'Tap or press Space when the ring turns green to dive. ':'')+'H opens instructions.');
   const btn=byId('switch');
   if(!seenIsland&&island()&&!S.cup&&!S.challenge)seenWorlds();
   btn.classList.toggle('discover',!seenIsland&&!S.cup&&!S.challenge);
@@ -2748,7 +3055,8 @@ function launch() {
   if(!S.watch)S.attempts++;
   S.launchFrame=S.frame;S.showPrevious=true;
   S.b=Lake.shot(S.v);
-  S.diveAt=S.watch?S.challenge.diveAt:saved.autoDive?null:-1;
+  S.divePress=null;
+  S.diveAt=S.watch?S.challenge.diveAt:autoDive()?null:-1;
   byId('dive').dataset.ready='';
   S.windup=S.bent;
   S.gauge=Lake.power(S.v);
@@ -2760,11 +3068,16 @@ function effect(kind,x,y,extra={}) {
   S.effects.push({kind,x,y,born:S.t,seed:Math.random()*100,...extra});
 }
 function diveNow(){
-  if(S.mode!=='fly'||!island()||S.watch||dialog.open||S.diveAt!==-1)return;
-  if(Lake.canDive(S.course,S.b))S.diveAt=S.b.steps;
-  else if(S.b.diveTick<0&&S.b.x<S.course.dive.x){
-    byId('dive').textContent='Wait for green!';
-    say('Wait for the ring to turn green.');
+  if(!['release','fly'].includes(S.mode)||!island()||S.watch||dialog.open||S.diveAt!==-1)return;
+  if(Lake.canDive(S.course,S.b)){
+    S.diveAt=S.b.steps;
+    S.divePress='hit';
+  }else if(S.b.diveTick<0){
+    S.divePress=S.b.passedRing?'late':'early';
+    if(S.divePress==='early'){
+      byId('dive').textContent='Wait for green!';
+      say('Wait for the ring to turn green. You can still tap again.');
+    }else say('Too late! Tap sooner on green.');
   }
 }
 function diveUI(){
@@ -2793,6 +3106,7 @@ function finish() {
     const score=count(b.mask);
     if(!S.challenge&&!S.cup){
       records()[c.index]=Math.max(score,records()[c.index]);
+      recordCenter(c,b);
       S.newCrown=!S.perfect&&total()===goal();
       S.perfect=total()===goal();
       storeSave();
@@ -2907,6 +3221,8 @@ function visit(hash){
   S.challenge=challenge;S.cup=null;
   startLevel(saved[meta().levelKey]);
   if(challenge)showChallenge();
+  else if(hash==='#medals')showMedals();
+  else if(hash==='#worlds')showWorlds();
   else if(hash==='#cup'||hash.startsWith('#cup/'))showCupHome(hash);
   else if(hash.startsWith('#shot/')){
     say(hint('That shot link could not be played. Try a toss!'));
@@ -3012,6 +3328,7 @@ function sharePanel(url,text,title,subtitle,description,privacy,back){
 // The same UTC date produces the same set on every device. A challenge
 // carries its date and three inputs. Its point total is never trusted.
 function cupDay(){return Math.floor(Date.now()/86400000)}
+const medalGoal=90;
 function cupLineup(day){
   return [Lake.courses[day%15],Lake.snow[(day*3+2*Math.floor(day/15))%10],Lake.island[(day*7+Math.floor(day/150))%10]];
 }
@@ -3038,12 +3355,14 @@ function cupParse(hash){
   }
   return {day,turns};
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={cupLineup,cupScore,cupParse,cupEncode};
+if(typeof module!=='undefined'&&module.exports)module.exports={cupLineup,cupScore,cupParse,cupEncode,medalGoal};
 function cupTotal(turns){return turns.reduce((sum,turn)=>sum+turn.points,0)}
 function cupDate(day){
   return new Date(day*86400000).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
 }
 function cupPlayer(p=S.cup.player){return S.cup.duo?(p?'Berry':'Mango'):'Solo'}
+// Local players can choose their own assist without changing the other seat.
+function autoDive(){return S.cup?.duo?S.cup.assists[S.cup.player]:saved.autoDive}
 function cupSlots(turns){
   return '<span class="cup-slots">'+[0,1,2].map(i=>'<span>'+ (turns[i]?.points??'–')+'</span>').join('')+'</span>';
 }
@@ -3082,7 +3401,7 @@ function showCupHome(hash){
 }
 function beginCup(day,duo,rival){
   S.challenge=null;
-  S.cup={day,duo,rival:rival||null,lineup:cupLineup(day),turns:[[],[]],round:0,player:0};
+  S.cup={day,duo,rival:rival||null,lineup:cupLineup(day),turns:[[],[]],round:0,player:0,assists:[saved.autoDive,saved.autoDive]};
   enterCupTurn();
 }
 function enterCupTurn(){
@@ -3094,7 +3413,7 @@ function enterCupTurn(){
   if(m.duo){
     modal('pass',m.round===0&&!m.player?'Mango goes first!':'Pass to '+cupPlayer()+'!',
       'Round '+(m.round+1)+' / 3 · '+S.course.name,
-      cupBoard()+'<p>One toss each. Take turns on this device.</p>',
+      cupBoard()+'<p>'+(island()?(autoDive()?'Auto dive on. Aim through the ring.':'Tap on green to dive!'):'One toss each. Take turns on this device.')+'</p>',
       [['Ready','next',()=>{dialog.close();say(cupPlayer()+' to play. '+levelHint())},true]]);
   }
 }
@@ -3108,9 +3427,10 @@ function showCupResult(){
   const m=S.cup,r=m.current;
   const done=m.round===2&&(!m.duo||m.player===1);
   const html='<div class="stars result-stars" aria-label="'+r.n+' of 3 stars">'+stars(S.mask,true)+'</div>'+
-    '<small>Stars +'+r.n*100+' · '+(r.hit?'Tub +100 · Center +'+r.center:'Missed the tub')+'</small>'+cupBoard();
+    '<small>Stars +'+r.n*100+' · '+(r.hit?'Tub +100 · Center +'+r.center:'Missed the tub')+'</small>'+
+    (island()&&missedDive(S.b)?'<small>'+missedDive(S.b)+'</small>':'')+cupBoard();
   modal('cup-result','+'+r.points+' points',cupPlayer()+' · Round '+(m.round+1)+' / 3',html,
-    [[done?'Final scores':m.duo?'Pass phone':'Next round','next',()=>{
+    [[done?'Final scores':m.duo?'Pass to '+cupPlayer(1-m.player):'Next round','next',()=>{
       if(done){showCupFinal();return}
       if(m.duo&&m.player===0)m.player=1;
       else {m.player=0;m.round++}
@@ -3162,6 +3482,110 @@ function dismissCup(){
 }
 
 
+// Campaign accuracy uses the same 0–100 scale as the Splash Cup.
+// Keep old stars intact. Earlier releases had no way to record a landing offset.
+const medalKey='turkey-plop.centers.v1';
+const centerBests=readCenters();
+const totalLevels=Object.values(worlds).reduce((n,m)=>n+m.levels.length,0);
+function readCenters(){
+  let raw;
+  try{raw=JSON.parse(localStorage.getItem(medalKey))}catch{}
+  const result={};
+  for(const id of Object.keys(worlds)){
+    result[id]=records(id).map((score,i)=>{
+      const value=raw?.[id]?.[i];
+      return score===3&&Number.isInteger(value)&&value>=0&&value<=100?value:-1;
+    });
+  }
+  return result;
+}
+function medalCount(id){
+  const list=id?centerBests[id]:Object.values(centerBests).flat();
+  return list.filter(n=>n>=medalGoal).length;
+}
+function recordCenter(c,b){
+  if(S.cup||S.challenge||b.outcome!=='tub'||b.mask!==7)return;
+  const row=centerBests[world()],previous=row[c.index];
+  const {center}=cupScore(c,b);
+  S.accuracy={center,previous,best:Math.max(center,previous),offset:b.offset/c.radius};
+  if(center>previous){
+    row[c.index]=center;
+    try{localStorage.setItem(medalKey,JSON.stringify(centerBests))}catch{}
+  }
+}
+// Once a course has three stars, mirror the result ribbon while aiming.
+// Only announce changes between regions, never a new number every frame.
+function showAlignment(c,b){
+  let gauge=forecast.firstElementChild;
+  if(!gauge){
+    gauge=document.createElement('span');gauge.className='aim-gauge';
+    gauge.innerHTML='<span class="accuracy-track"><span class="pointer"></span></span>';
+    forecast.append(gauge);
+  }
+  const center=cupScore(c,b).center;
+  if(gauge.dataset.points!==String(center)){
+    gauge.dataset.points=center;
+    gauge.classList.toggle('centered',center>=medalGoal);
+  }
+  const area=center>=medalGoal?'Medal zone':b.offset<0?'Left of center':'Right of center';
+  if(gauge.dataset.quality!==area)gauge.dataset.quality=area;
+  const pos=(50+50*b.offset/c.radius).toFixed(2)+'%';
+  if(gauge.firstChild.firstChild.style.left!==pos)gauge.firstChild.firstChild.style.left=pos;
+}
+function medalResult(){
+  const a=S.accuracy;
+  if(!a)return '';
+  const won=a.center>=medalGoal,earned=won&&a.previous<medalGoal;
+  const complete=earned&&medalCount()===totalLevels;
+  const title=complete?'All '+totalLevels+' medals!':earned?'Center medal!':a.center===100?'Dead center!':
+    a.previous>=0&&a.center>a.previous?'New best!':won?'Bullseye!':'Center aim';
+  const where=clamp(50+a.offset*50,0,100).toFixed(2);
+  const note=(a.best>=medalGoal?'Medal won':'Medal at '+medalGoal)+' · Best '+a.best;
+  return '<button class="accuracy'+(won?' won':'')+(earned?' fresh':'')+'" id="result-medals" '+
+    'aria-label="'+title+' Center '+a.center+' out of 100. '+note+'. Open center medals">'+
+    icon(won?'medal':'target')+'<span class="accuracy-data"><span class="accuracy-top"><span>'+title+'</span>'+
+    '<span>'+a.center+' / 100</span></span>'+
+    '<span class="accuracy-track"><span class="pointer" style="left:'+where+'%"></span></span>'+
+    '<span class="accuracy-caption">'+note+'</span></span>'+icon('next')+'</button>';
+}
+function showMedals(id=world()){
+  const m=worlds[id],best=centerBests[id],scores=records(id);
+  const compact={classic:'Classic',snow:'Snow',island:'Island',zach:'Zach'};
+  const complete=medalCount()===totalLevels;
+  const tabs=Object.keys(worlds).map(k=>'<button data-book="'+k+'" aria-pressed="'+(id===k)+'">'+compact[k]+'</button>').join('');
+  const card=(c,i)=>{
+    const open=i<=unlocked(scores),n=best[i],earned=n>=medalGoal;
+    const label=c.name+' · '+(!open?'Locked':n>=0?'Center best '+n+' of 100'+(earned?' · Medal earned':''):
+      scores[i]===3?'Try for a medal':'Collect three stars');
+    const line=n>=0?n+'/100':open?(scores[i]===3?'Play':Math.max(0,scores[i])+'/3 ★'):'';
+    return '<button class="medal-tile'+(earned?' earned':'')+'" data-course="'+i+'" title="'+label+'" aria-label="'+label+'"'+(open?'':' disabled')+'>'+
+      '<span>'+(c.zach?'Z':i+1)+'</span>'+icon(earned?'medal':open?'target':'lock')+'<span>'+line+'</span></button>';
+  };
+  const rule=complete?'Perfect set! All '+(3*totalLevels)+' stars and '+totalLevels+' medals.':
+    'Get 3 stars and '+medalGoal+'+ center points in one toss.';
+  const html='<p class="medal-rule">'+rule+'</p>'+
+    '<div class="book-tabs">'+tabs+'</div>'+
+    '<div class="book-title">'+m.title+'<span>'+medalCount(id)+' / '+m.levels.length+'</span></div>'+
+    '<div class="medal-grid'+(id==='zach'?' solo':'')+'">'+m.levels.map(card).join('')+'</div>'+
+    '<small>'+(complete?'Pick a level to try for 100 / 100.':'Pick a level to play. Medals are optional.')+'</small>';
+  modal('medals','Center medals',medalCount()+' of '+totalLevels+' medals',html,[['Worlds','worlds',showWorlds,true]]);
+  for(const button of dialog.querySelectorAll('[data-book]')){
+    command(button,()=>showMedals(button.dataset.book));
+  }
+  for(const button of dialog.querySelectorAll('[data-course]:enabled')){
+    command(button,()=>switchSeason(id,+button.dataset.course));
+  }
+  dialog.querySelector('[data-book="'+id+'"]').focus({preventScroll:true});
+}
+function enableShortGuide(){
+  return !S.challenge&&!S.cup&&S.perfect;
+}
+function shortGuide(){
+  return enableShortGuide()&&saved.shortGuide&&!S.showPrevious;
+}
+
+
+
 function soundUI() {
   const btn=byId('sound');
   btn.innerHTML=icon(saved.sound?'sound':'quiet');
@@ -3188,7 +3612,9 @@ function command(button,fn) {
 }
 let pane='';
 function modal(kind,heading,subtitle,html,buttons) {
-  cancelAim();
+  // A keyboard shot has no pointer capture to release. Keep it intact
+  // through a look at Help, including the original aim for Escape.
+  if(kind!=='help'||!S.keyAim)cancelAim();
   pane=kind;
   dialog.className=kind;
   byId('eyebrow').textContent=subtitle;
@@ -3218,41 +3644,58 @@ function dismiss(){
     else showResult();
   } else if(dialog.open)dialog.close();
 }
+function starTotal(){
+  return Object.keys(worlds).reduce((sum,id)=>sum+total(records(id)),0);
+}
 function showResult(){
   if(S.challenge){challengeResult();return}
   const i=S.course.index,score=count(S.mask),last=i===courses.length-1;
-  const trophy=S.course.zach?score===3:S.newCrown||(last&&total()===goal());
-  const toMap=last||trophy;
-  const title=trophy?(S.course.zach?'Top dog!':island()?'Pearl crown!':winter()?'Ice crown!':'Golden gobbler!'):last?(S.course.zach?'Hot diggity!':island()?'Island clear!':winter()?'Snow Day clear!':'Lake complete!'):
+  const bonus=!!S.course.zach,trophy=S.newCrown&&!bonus;
+  const final=last||trophy;
+  const title=bonus?(score===3?'Top dog!':'Hot diggity!'):
+    trophy?(island()?'Pearl crown!':winter()?'Ice crown!':'Golden gobbler!'):
+    last&&!S.perfect?(island()?'Island clear!':winter()?'Snow Day clear!':'Lake complete!'):
     ['Made it!','Nice splash!','Great plop!','Perfect plop!'][score];
-  const message=S.course.zach?(score===3?'Three stars for Zach!':scoreText(score)+' · Try the reverse dive for three!'):
-    trophy?'All '+goal()+' stars! Your turkey earned a crown.':
-    last?'All '+courses.length+' baths visited! You found '+total()+' of '+goal()+' stars.':
-    score+' of 3 stars · '+S.attempts+(S.attempts===1?' toss':' tosses');
+  const current=score+' of 3 stars · '+S.attempts+(S.attempts===1?' toss':' tosses');
+  const message=trophy?'All '+goal()+' stars! You earned a crown.':
+    bonus&&score===3?'Three stars for Zach!':current;
+  const best='Best here · '+records()[i]+' / 3';
+  const info=trophy?starTotal()+' / 108 stars across all worlds':
+    bonus?(score<3?best+' · Try the reverse dive!':''):
+    last&&S.perfect?best+' · Crown saved '+goal()+'/'+goal():
+    Lake.frozen(S.course,S.b)?S.course.thaw+' to thaw star 3!':
+    last?best+' · '+total()+' of '+goal()+' world stars':
+    best;
+  const advice=island()?missedDive(S.b):'';
   const html='<div class="stars result-stars" aria-label="'+score+' of 3 stars">'+stars(S.mask,true)+'</div><p>'+message+'</p>'+
-    (trophy?'':Lake.frozen(S.course,S.b)?'<small>'+S.course.thaw+' to thaw star 3!</small>':
-      last?'':'<small>Best here · '+records()[i]+' / 3</small>')+shareAction();
-  modal('result',title,S.course.zach?'Bonus course':(world()==='classic'?'Level ':meta().title+' ')+(i+1)+'  •  '+S.course.name,html,[
+    (info?'<small>'+info+'</small>':'')+(advice?'<small>'+advice+'</small>':'')+medalResult()+shareAction();
+  modal('result',title,bonus?'Bonus course':(world()==='classic'?'Level ':meta().title+' ')+(i+1)+'  •  '+S.course.name,html,[
     ['Retry','restart',()=>startLevel(i)],
-    ...(toMap?[]:[['Levels','levels',showMap]]),
-    [S.course.zach?'Worlds':toMap?'Levels':'Next level',toMap?'levels':'next',S.course.zach?showWorlds:toMap?showMap:()=>startLevel(i+1),true]
+    ...(bonus?[]:[['Levels','levels',showMap]]),
+    [final?'Worlds':'Next level',final?'worlds':'next',final?showWorlds:()=>startLevel(i+1),true]
   ]);
   command(byId('share-shot'),showShare);
+  if(S.accuracy)command(byId('result-medals'),showMedals);
 }
 function showWorlds(){
   if(!seenIsland)seenWorlds();
-  const starsWon=Object.keys(worlds).reduce((sum,id)=>sum+total(records(id)),0);
+  const starsWon=starTotal();
   const html='<div class="postcards">'+['island','snow','classic','zach'].map(id=>{
     const m=worlds[id];
     return '<button class="postcard '+id+'" data-world="'+id+'" aria-label="Play '+m.title+'">'+
-      '<span class="view"></span><span class="place">'+m.title+'</span>'+
+      '<span class="view"></span><canvas class="postcard-hero" aria-hidden="true" width="540" height="294"></canvas><span class="place">'+m.title+'</span>'+
       '<span class="tally">'+icon('star')+total(records(id))+' / '+m.levels.length*3+'</span>'+
       (id==='zach'?'<span class="bonus">BONUS</span>':'')+'</button>';
   }).join('')+'</div>';
-  modal('worlds','Choose a world',starsWon+' / 108 stars',html,[['Splash Cup','cup',()=>route('#cup'),true]]);
+  modal('worlds','Choose a world',starsWon+' / 108 stars',html,[
+    ['Medals','medal',showMedals,true],['Splash Cup','cup',()=>route('#cup'),true]
+  ]);
+  byId('choices').firstElementChild.classList.add('secondary');
+  byId('choices').firstElementChild.title=medalCount()+' / 36 center medals';
   for(const button of dialog.querySelectorAll('.postcard')){
     const id=button.dataset.world,img=byId('lake').querySelectorAll('img')[worlds[id].offset];
     button.querySelector('.view').style.backgroundImage='url("'+(img.currentSrc||img.src)+'")';
+    drawPostcard(button.querySelector('canvas'),id,total(records(id))===worlds[id].levels.length*3);
     command(button,()=>switchSeason(id));
   }
   dialog.querySelector('[data-world="'+world()+'"]').focus({preventScroll:true});
@@ -3268,25 +3711,28 @@ function showMap(id=world()) {
   let html='<div class="seasons" role="group" aria-label="Choose a season">'+
     '<button aria-pressed="'+(id==='classic')+'" id="fall-tab">'+icon('leaf')+'Classic</button>'+
     '<button aria-pressed="'+(id==='snow')+'" id="snow-tab">'+icon('flake')+'Snow Day</button>'+
-    '<button aria-pressed="'+(id==='island')+'" id="island-tab">'+icon('palm')+'Island</button></div>';
+    '<button aria-pressed="'+(id==='island')+'" id="island-tab">'+icon('palm')+'Island</button>'+
+    '<button id="map-worlds" aria-label="Worlds" title="Worlds">'+icon('worlds')+'</button></div>';
   if(replay!==-1)html+='<p id="replay-hint">Replay level '+(replay+1)+' for more stars!</p>';
   for(let row=0;row<chapters.length;row++){
     html+='<div class="chapter">'+chapters[row]+'</div><div class="row">';
     for(let i=row*5;i<row*5+5;i++){
       const n=scores[i],open=i<=unlocked(scores);
+      const medal=centerBests[id][i]>=medalGoal;
       const title='Level '+(i+1)+' · '+list[i].name+(n===0?' · Cleared · 0 stars':
-        n>0?' · '+n+(n===1?' star':' stars'):open?'':' · Locked');
+        n>0?' · '+n+(n===1?' star':' stars'):open?'':' · Locked')+(medal?' · Center medal':'');
       const suggested=i===replay?' data-replay="true" aria-describedby="replay-hint"':'';
       const check=n===0?'<span class="cleared">'+icon('check')+'</span>':'';
       html+='<button class="tile '+(focus===i?'active':'')+'" aria-label="'+title+'" title="'+title+
         '" data-level="'+i+'"'+suggested+(open?'':' disabled')+'>'+(open?'<span>'+(i+1)+check+'</span><span class="stars">'+
-        stars((1<<Math.max(0,n))-1)+'</span>':icon('lock'))+'</button>';
+        stars((1<<Math.max(0,n))-1)+'</span>'+(medal?'<span class="pin">'+icon('medal')+'</span>':''):icon('lock'))+'</button>';
     }
     html+='</div>';
   }
   modal('map','Choose a level',total(scores)+' / '+list.length*3+' stars',html,[]);
   dialog.classList.toggle('snow-map',id==='snow');
   dialog.classList.toggle('island-map',id==='island');
+  command(byId('map-worlds'),showWorlds);
   command(byId('fall-tab'),()=>showMap('classic'));
   command(byId('snow-tab'),()=>showMap('snow'));
   command(byId('island-tab'),()=>showMap('island'));
@@ -3298,32 +3744,54 @@ function showMap(id=world()) {
   dialog.querySelector('.tile.active')?.focus();
 }
 function showHelp() {
-  const advice=island()?'Release. Tap or press Space on green to dive for a star.':
-    winter()?'Blue rings lift you. Fly into purple to pop out of gold. Bounce on mushrooms. Use every trick to thaw frozen stars.':
-    'Dodge acorns and stumps. Bounce on mushrooms. The dashed rim shows where a moving tub will be.';
-  const finish=island()?(S.course.zach?'Dive backward onto the hot dog to finish Zach’s Z.':'Bounce on melons. Lead the tub using its dashed rim.'):
-    'Release on green! '+(winter()?'Aim for the dashed rim on moving tubs. ':'Land in the tub to advance. ')+'Get all three stars in one toss for a perfect plop.';
+  const advice=()=>island()?(autoDive()?'Auto dive is on. Aim through the ring and release. No tap needed.':
+      'Release. Tap or press Space on green to dive for a star.'):
+    winter()?'Blue rings lift you. Purple portals lead to gold. Use every trick to thaw frozen stars.':
+    'Dodge acorns and stumps. Bounce on mushrooms. The dashed rim shows where the tub will be.';
+  const finish=island()?(S.course.zach?'Dive backward onto the hot dog to finish Zach’s Z.':'Bounce on melons. Time your drop into the tub.'):
+    'Land in the tub to advance. '+(winter()?'Use every trick for three stars.':'Collect all three stars on one throw.');
+  const guide=enableShortGuide();
   modal('help','How to play','Flick of the wrist',
-    '<div class="how"><div><b>1</b>'+(island()?'Pull down for height, left for distance. Watch the dial.':'Drag anywhere. Pull down for height and left for distance. Your watch shows power.')+'</div>'+
-    '<div><b>2</b>'+advice+'</div>'+
+    '<div class="how"><div><b>1</b>Start in open sky. Pull down for height, left for distance. Watch the dial.</div>'+
+    '<div><b>2</b><span id="advice">'+advice()+'</span></div>'+
     '<div><b>3</b>'+finish+'</div></div>'+
-    (island()?'<button id="assist" class="subaction"></button>':'')+
+    (island()||guide?'<div class="options">'+(island()?'<button id="assist" class="subaction"></button>':'')+
+      (guide?'<button id="short-guide" class="subaction" aria-describedby="short-help"></button>':'')+'</div>':'')+
+    (guide?'<small id="short-help">Short guide hides the landing. A miss brings back the full path.</small>':'')+
     '<div class="keys"><small><kbd>← →</kbd> Distance &nbsp; <kbd>↑ ↓</kbd> Height &nbsp; <kbd>Space</kbd> Launch</small>'+
     '<small><kbd>Shift</kbd> + arrows to fine-tune &nbsp; · &nbsp; Esc to cancel</small>'+
     '<small>'+(S.cup?'':'R to retry &nbsp; · &nbsp; ')+'H for help &nbsp; · &nbsp; M for sound</small></div>',
     [['Got it','next',dismiss,true]]);
-  if(island()){
-    const assist=byId('assist');
-    const refresh=()=>{
-      assist.textContent='Auto dive · '+(saved.autoDive?'On':'Off');
-      assist.setAttribute('aria-pressed',String(saved.autoDive));
-    };
-    refresh();command(assist,()=>{
-      saved.autoDive=!saved.autoDive;refresh();storeSave();
-      if(!S.watch&&['fly','release'].includes(S.mode)&&S.b.diveTick<0){S.diveAt=saved.autoDive?null:-1;byId('dive').dataset.ready=''}
-      if(S.mode==='idle')levelHint();
-    });
-  }
+  const assist=byId('assist'),short=byId('short-guide');
+  const refresh=()=>{
+    if(assist){
+      assist.textContent='Auto dive · '+(autoDive()?'On':'Off');
+      assist.setAttribute('aria-pressed',String(autoDive()));
+      byId('advice').textContent=advice();
+    }
+    if(short){
+      short.textContent='Short guide · '+(saved.shortGuide?'On':'Off');
+      short.setAttribute('aria-pressed',String(saved.shortGuide));
+    }
+  };
+  refresh();
+  if(assist)command(assist,()=>{
+    if(S.cup?.duo)S.cup.assists[S.cup.player]=!autoDive();
+    else {saved.autoDive=!saved.autoDive;storeSave()}
+    refresh();
+    if(!S.watch&&['fly','release'].includes(S.mode)&&S.b.diveTick<0){
+      S.diveAt=autoDive()?null:-1;
+      byId('dive').dataset.ready='';
+    }
+    if(S.mode==='idle')levelHint();
+    updateCanvasLabel();
+  });
+  if(short)command(short,()=>{
+    saved.shortGuide=!saved.shortGuide;storeSave();refresh();
+    if(S.mode==='idle')levelHint();
+    updateCanvasLabel();
+  });
+  if(assist&&tip.classList.contains('offer-assist'))assist.focus({preventScroll:true});
 }
 function retry(){
   if(S.cup)return;
@@ -3347,8 +3815,17 @@ command(byId('close'),dismiss);
 dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
 dialog.addEventListener('close',()=>{
   if(!dialog.open && document.activeElement instanceof HTMLButtonElement)document.activeElement.blur();
+  if(!dialog.open&&S.keyAim){
+    canvas.focus({preventScroll:true});
+    previewShot();
+  }
 });
-dialog.addEventListener('click',e=>{if(e.target===dialog&&pane!=='result')dismiss()});
+let onBackdrop=false;
+dialog.addEventListener('pointerdown',e=>{onBackdrop=e.target===dialog});
+dialog.addEventListener('click',e=>{
+  if(e.target===dialog&&onBackdrop&&pane!=='result')dismiss();
+  onBackdrop=false;
+});
 function updatePointer(event){
   const p=S.pointer;
   if(!p||p.id!==event.pointerId)return;
@@ -3360,6 +3837,7 @@ function updatePointer(event){
     clearForecast();
     return;
   }
+  p.dragged=true;
   const v=Lake.pull(dx/screenArt.sx/p.gain,dy/screenArt.sy);
   const notch=Math.floor(Lake.power(v)*7);
   if(p.notch!==notch && S.t-p.soundAt>.09){
@@ -3368,9 +3846,9 @@ function updatePointer(event){
   S.v=v;
   previewShot();
 }
-canvas.addEventListener('pointerdown',e=>{
+function beginPull(e){
   if(e.button!==0||S.pointer||!e.isPrimary||dialog.open)return;
-  if(S.mode==='fly'&&island()){e.preventDefault();diveNow();return}
+  if((S.mode==='fly'||S.mode==='release')&&island()){e.preventDefault();diveNow();return}
   if(S.mode==='miss'&&S.age>.16&&!S.cup&&!S.watch)resetThrow(true);
   if(S.mode!=='idle')return;
   e.preventDefault();if(document.activeElement instanceof HTMLButtonElement)document.activeElement.blur();
@@ -3378,16 +3856,26 @@ canvas.addEventListener('pointerdown',e=>{
   if(!S.keyAim)S.beforeAim=S.v;
   S.keyAim=false;
   const gain=e.pointerType==='touch'?Lake.touchGain(S.course,screenArt.sx,screenArt.sy):1;
-  S.pointer={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,moved:false,gain,notch:-1,soundAt:-1};
+  S.pointer={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,moved:false,gain,notch:-1,soundAt:-1,
+    fromHint:e.currentTarget===tip,dragged:false};
+  // Capture on the canvas before the hint fades, even on a touch browser.
   canvas.setPointerCapture(e.pointerId);
   state('aim');
-});
+}
+canvas.addEventListener('pointerdown',beginPull);
+tip.addEventListener('pointerdown',beginPull);
+// A hint tap opens Help on pointerup. Suppress the follow-up compatibility
+// click, which mobile browsers can send to the newly opened dialog.
+tip.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
 canvas.addEventListener('pointermove',updatePointer);
 canvas.addEventListener('pointerup',e=>{
   if(S.pointer?.id!==e.pointerId)return;
   updatePointer(e);
   if(!S.pointer.moved){
-    cancelAim();say(hint('Drag down & left anywhere!',true));
+    const {fromHint,dragged}=S.pointer;
+    cancelAim();
+    if(fromHint&&!dragged)showHelp();
+    else if(!dragged)say('Drag down and left to aim. '+byId('hint').textContent);
   } else launch();
 });
 for(const name of ['pointercancel','lostpointercapture'])canvas.addEventListener(name,e=>{
@@ -3412,7 +3900,7 @@ window.addEventListener('keydown',e=>{
   if(key==='r'&&!e.repeat){retry();return}
   if(key==='l'&&!e.repeat){showMap();return}
   if(key==='h'||key==='?'){showHelp();return}
-  if((code==='Space'||code==='Enter')&&S.mode==='fly'&&!e.repeat&&island()){
+  if((code==='Space'||code==='Enter')&&['release','fly'].includes(S.mode)&&!e.repeat&&island()){
     e.preventDefault();diveNow();return;
   }
   if(S.mode!=='idle')return;
